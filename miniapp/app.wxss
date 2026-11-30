@@ -1,0 +1,508 @@
+/* =========================================================================
+   HENCH · Material Design 3 (Google Material You / Baseline 浅色主题)
+   设计语言：tonal 容器(浅色调色板) · outline 描边 · 大圆角 · 表面色调阴影
+   主色 Primary        #f8f5ec（米色强调色）
+   次色 Secondary      #625B71
+   第三色 Tertiary     #7D5260
+   表面 Surface        #FFFFFF
+   页面背景 Background  #FFFFFF（纯白，无柔光渐变）
+   说明：Vant Weapp 组件已开启 addGlobalClass，
+   此处既定义 MD3 令牌，又通过官方 CSS 变量 + class 覆盖把组件统一成 MD3 风格。
+   ========================================================================= */
+
+page {
+  /* ---- Material Design 3 调色板（Baseline 浅色主题） ---- */
+  --md-primary: #f8f5ec;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #f8f5ec;
+  --md-on-primary-container: #21005D;
+  --md-primary-dark: #f8f5ec;
+
+  --md-secondary: #625B71;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #E8DEF8;
+  --md-on-secondary-container: #1D192B;
+
+  --md-tertiary: #7D5260;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #FFD8E4;
+  --md-on-tertiary-container: #31111D;
+
+  --md-error: #B3261E;
+  --md-on-error: #FFFFFF;
+  --md-error-container: #F9DEDC;
+  --md-on-error-container: #410E0B;
+
+  --md-bg: #FFFFFF;                 /* background（纯白） */
+  --md-surface: #FFFFFF;            /* surface（纯白） */
+  --md-surface-2: #F3EDF7;         /* 更深一档 surface */
+  --md-surface-variant: #E7E0EC;    /* surface-variant（填充卡/输入框底） */
+  --md-on-surface: #1C1B1F;
+  --md-on-surface-medium: #49454F;  /* on-surface-variant */
+  --md-on-surface-hint: #79747E;
+  --md-outline: #79747E;            /* outline */
+  --md-outline-variant: #CAC4D0;    /* outline-variant（细分隔线） */
+
+  --md-font: "Roboto", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* 形状（MD3 corner 系统，rpx = dp * 2） */
+  --md-corner-xs: 4rpx;
+  --md-corner-sm: 8rpx;
+  --md-corner-md: 12rpx;
+  --md-corner-lg: 16rpx;
+  --md-corner-xl: 28rpx;
+  --md-corner-full: 999rpx;
+
+  /* 高度（MD3 柔和阴影，叠加表面色调） */
+  --md-elev-1: 0 1rpx 2rpx rgba(0,0,0,0.08), 0 1rpx 3rpx rgba(0,0,0,0.10);
+  --md-elev-2: 0 2rpx 6rpx rgba(0,0,0,0.08), 0 1rpx 2rpx rgba(0,0,0,0.10);
+  --md-elev-4: 0 6rpx 10rpx rgba(0,0,0,0.08), 0 2rpx 3rpx rgba(0,0,0,0.10);
+  --md-elev-6: 0 10rpx 14rpx rgba(0,0,0,0.08), 0 4rpx 6rpx rgba(0,0,0,0.10);
+  --md-elev-8: 0 14rpx 22rpx rgba(0,0,0,0.10), 0 8rpx 10rpx rgba(0,0,0,0.10);
+
+  /* 兼容旧变量名（供页面 wxss 沿用，避免样式断裂） */
+  --md-primary-light: #f8f5ec;
+  --md-secondary-dark: #f8f5ec;
+  --md-secondary-contrast: #FFFFFF;
+  --md-divider: var(--md-outline-variant);
+  --md-scrim: rgba(0,0,0,0.04);
+  --md-radius-sm: var(--md-corner-xs);
+  --md-radius: var(--md-corner-md);
+  --md-radius-lg: var(--md-corner-lg);
+  --md-radius-pill: var(--md-corner-full);
+
+  --sw-ink: var(--md-on-surface);
+  --sw-paper: var(--md-surface);
+  --sw-canvas: var(--md-bg);
+  --sw-gray: var(--md-on-surface-medium);
+  --sw-mute: var(--md-on-surface-hint);
+  --sw-line: var(--md-outline-variant);
+  --sw-hair: var(--md-outline-variant);
+  --sw-red: var(--md-primary);
+  --sw-font: var(--md-font);
+
+  /* ============ Vant Weapp 组件 MD3 主题变量 ============ */
+  /* 按钮：MD3 filled/tonal 按钮为药丸形、扁平、40dp 高 */
+  --button-border-radius: var(--md-corner-full);
+  --button-default-height: 80rpx;
+  --button-large-height: 96rpx;
+  --button-normal-font-size: 28rpx;
+  --button-default-font-size: 28rpx;
+  --button-primary-background-color: var(--md-primary);
+  --button-primary-border-color: var(--md-primary);
+  --button-primary-color: var(--md-on-primary);
+  --button-default-background-color: var(--md-surface);
+  --button-default-border-color: var(--md-outline);
+  --button-default-color: var(--md-primary);
+  --button-danger-background-color: var(--md-error);
+  --button-danger-border-color: var(--md-error);
+  --button-danger-color: var(--md-on-error);
+  --button-plain-background-color: var(--md-surface);
+
+  /* 顶部导航栏 */
+  --nav-bar-background-color: var(--md-surface);
+  --nav-bar-title-text-color: var(--md-on-surface);
+  --nav-bar-text-color: var(--md-primary);
+  --nav-bar-icon-color: var(--md-on-surface);
+  --nav-bar-height: 96rpx;
+  --nav-bar-title-font-size: 34rpx;
+
+  /* Tabs */
+  --tabs-nav-background-color: var(--md-surface);
+  --tabs-bottom-bar-color: var(--md-primary);
+  --tabs-bottom-bar-height: 6rpx;
+  --tabs-default-color: var(--md-primary);
+  --tab-text-color: var(--md-on-surface-variant);
+  --tab-active-text-color: var(--md-on-surface);
+  --tab-font-size: 28rpx;
+
+  /* 标签 / Chip */
+  --tag-border-radius: var(--md-corner-sm);
+  --tag-primary-color: var(--md-primary);
+  --tag-default-color: var(--md-secondary);
+  --tag-text-color: #FFFFFF;
+
+  /* 搜索 */
+  --search-background-color: var(--md-surface-variant);
+  --search-label-color: var(--md-on-surface-variant);
+  --search-left-icon-color: var(--md-on-surface-variant);
+  --search-action-text-color: var(--md-primary);
+
+  /* 输入框 */
+  --field-label-color: var(--md-on-surface-variant);
+  --field-input-text-color: var(--md-on-surface);
+  --field-placeholder-text-color: var(--md-on-surface-hint);
+  --field-icon-container-color: var(--md-on-surface-variant);
+
+  /* 步进器 */
+  --stepper-background-color: var(--md-surface-variant);
+  --stepper-button-icon-color: var(--md-primary);
+  --stepper-input-text-color: var(--md-on-surface);
+  --stepper-border-radius: var(--md-corner-full);
+
+  /* 提交栏 */
+  --submit-bar-background-color: var(--md-surface);
+  --submit-bar-text-color: var(--md-on-surface);
+  --submit-bar-price-color: var(--md-primary);
+  --submit-bar-height: 100rpx;
+  --submit-bar-button-height: 80rpx;
+
+  /* 列表 / 卡片 */
+  --cell-background-color: var(--md-surface);
+  --cell-text-color: var(--md-on-surface);
+  --cell-label-color: var(--md-on-surface-variant);
+  --cell-value-color: var(--md-on-surface-variant);
+  --cell-right-icon-color: var(--md-on-surface-variant);
+  --cell-active-color: var(--md-surface-variant);
+  --card-background-color: var(--md-surface);
+
+  /* 底部导航 */
+  --tabbar-background-color: var(--md-surface);
+  --tabbar-item-text-color: #000000;
+  --tabbar-item-active-color: #000000;
+  --tabbar-item-font-size: 24rpx;
+  --tabbar-item-icon-size: 44rpx;
+
+  /* 选择控件 */
+  --checkbox-checked-icon-color: var(--md-primary);
+  --checkbox-border-color: var(--md-outline);
+  --checkbox-label-color: var(--md-on-surface);
+  --radio-checked-icon-color: var(--md-primary);
+  --radio-border-color: var(--md-outline);
+  --radio-label-color: var(--md-on-surface);
+
+  background-color: #FFFFFF;
+  background-image: none;
+  color: #000000;
+  font-family: var(--md-font);
+  font-size: 28rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+view, text, scroll-view, swiper, swiper-item, button, image, input, textarea {
+  box-sizing: border-box;
+}
+
+/* 去除小程序按钮默认描边 */
+button { margin: 0; padding: 0; }
+button::after { border: none; }
+
+/* =========================================================================
+   按压水波纹（纯 CSS 模拟）
+   ========================================================================= */
+.md-tap { position: relative; overflow: hidden; }
+.md-tap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+.md-tap:active::after { opacity: 0.10; }
+
+/* =========================================================================
+   Material 3 组件：悬浮操作按钮 (FAB) / 表面
+   ========================================================================= */
+
+/* 悬浮操作按钮（MD3 FAB：16dp 圆角 + 3 级高程） */
+.md-fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(140rpx + env(safe-area-inset-bottom));
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: var(--md-corner-lg);
+  background: var(--md-primary);
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--md-elev-4);
+  z-index: 500;
+  font-size: 56rpx;
+  line-height: 1;
+  transition: box-shadow 0.18s ease, transform 0.12s ease;
+}
+.md-fab:active { box-shadow: var(--md-elev-6); transform: scale(0.94); }
+.md-fab--primary { background: var(--md-primary); color: #000000; }
+
+/* 表面 / 卡片工具类 */
+.md-surface {
+  background: var(--md-surface);
+  border-radius: var(--md-corner-lg);
+  box-shadow: var(--md-elev-1);
+}
+
+/* =========================================================================
+   Vant Weapp · MD3 class 层覆盖（addGlobalClass 已开启）
+   ========================================================================= */
+
+/* 按钮：MD3 扁平 + 中等字重 */
+.van-button {
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+}
+.van-button--primary { box-shadow: none; }
+
+/* 顶部应用栏：底部细分隔线 */
+.van-nav-bar {
+  border-bottom: 1rpx solid var(--md-outline-variant);
+}
+
+/* Tabs：激活指示器改成药丸形 */
+.van-tabs__line {
+  border-radius: var(--md-corner-full);
+}
+
+/* 底部导航：MD3 表面 + 顶部分隔线 + 激活项药丸指示器 */
+.van-tabbar {
+  border-top: 1rpx solid var(--md-outline-variant);
+}
+.van-tabbar-item { position: relative; }
+.van-tabbar-item--active::before {
+  content: "";
+  position: absolute;
+  top: 10rpx;
+  bottom: 10rpx;
+  left: 16rpx;
+  right: 16rpx;
+  background: #f8f5ec;
+  border-radius: var(--md-corner-full);
+  z-index: 0;
+}
+.van-tabbar-item__icon,
+.van-tabbar-item__text {
+  position: relative;
+  z-index: 1;
+}
+
+/* 卡片 / 表面：统一大圆角 */
+.van-card,
+.van-cell-group,
+.van-panel {
+  border-radius: var(--md-corner-lg);
+  overflow: hidden;
+}
+.van-cell { background: transparent; }
+
+/* 搜索框：药丸形填充 */
+.van-search__content {
+  border-radius: var(--md-corner-full);
+}
+
+/* 标签/胶囊：小写字母圆角（chip 风格） */
+.van-tag {
+  border-radius: var(--md-corner-sm);
+}
+
+/* 让 Vant 文案默认使用 MD3 字阶颜色 */
+.van-cell__title,
+.van-cell__value {
+  color: #000000;
+}
+
+/* =========================================================================
+   液态玻璃 · Liquid Glass（Apple 2025 风格）
+   半透明 + 毛玻璃模糊 + 饱和增强 + 镜面高光折射边（inset 高光 + 亮边）
+   设计令牌挂在 page 作用域（根节点），全局可用；`.lg` 系列为可复用工具类。
+   ========================================================================= */
+page {
+  /* ---- 液态玻璃调色板（浅色玻璃：白皙、半透、冷调高光） ---- */
+  --lg-fill: rgba(255, 255, 255, 0.55);          /* 常规玻璃填充 */
+  --lg-fill-strong: rgba(255, 255, 255, 0.72);   /* 强玻璃（弹层/控件） */
+  --lg-fill-dark: rgba(28, 27, 31, 0.42);        /* 深色玻璃（暗底控件） */
+  --lg-blur: 40rpx;                              /* 毛玻璃模糊半径 */
+  --lg-saturate: 180%;                           /* 折射增强饱和度 */
+  --lg-border: rgba(255, 255, 255, 0.6);         /* 玻璃亮边 */
+  --lg-border-dark: rgba(255, 255, 255, 0.18);
+  /* 镜面折射高光（上亮下暗） */
+  --lg-rim:
+    inset 0 1rpx 1rpx rgba(255, 255, 255, 0.75),
+    inset 0 -1rpx 1rpx rgba(255, 255, 255, 0.18);
+  --lg-rim-dark:
+    inset 0 1rpx 1rpx rgba(255, 255, 255, 0.22),
+    inset 0 -1rpx 1rpx rgba(0, 0, 0, 0.25);
+  --lg-shadow: 0 8rpx 30rpx rgba(31, 38, 135, 0.12);
+  --lg-primary-tint: rgba(248, 245, 236, 0.5);    /* 品牌米色玻璃（FAB） */
+}
+
+/* 页面容器统一为纯白，覆盖各页面 wxss / 内联样式中残留的旧底色 */
+.page { background: #FFFFFF !important; }
+
+/* ===== 可复用工具类 ===== */
+.lg {
+  background: var(--lg-fill);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border: 1rpx solid var(--lg-border);
+  box-shadow: var(--lg-shadow), var(--lg-rim);
+  border-radius: var(--md-corner-lg);
+  position: relative;
+  overflow: hidden;
+}
+.lg-strong { background: var(--lg-fill-strong); }
+.lg-dark {
+  background: var(--lg-fill-dark);
+  border-color: var(--lg-border-dark);
+  box-shadow: var(--lg-shadow), var(--lg-rim-dark);
+  color: #fff;
+}
+/* 流动高光：玻璃表面的镜面反光条（裁剪在元素内，不拦截交互） */
+.lg::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 55%;
+  height: 220%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+/* ===== 全局玻璃化：悬浮栏 / 卡片 / 弹层 ===== */
+
+/* 顶部导航栏（悬浮毛玻璃） */
+.van-nav-bar {
+  background: var(--lg-fill) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border-bottom: 1rpx solid var(--lg-border) !important;
+}
+
+/* 底部自定义 tabBar（最关键的可视玻璃面） */
+.van-tabbar {
+  background: var(--lg-fill) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border-top: 1rpx solid var(--lg-border) !important;
+}
+
+/* 底部悬浮栏：脱离屏幕边缘，四边留白 + 独立圆角卡片，纯白实心表面
+   注意：自定义 tabBar 不在 page 节点内，无法继承 page 作用域的 CSS 变量，
+   因此这里使用字面量颜色，避免 var() 解析失败导致背景/描边丢失。 */
+.md-tabbar {
+  position: fixed;
+  /* 左右内边距与首页卡片一致（卡片由 .content 的 16px padding 决定），
+     这里用 px 而不是 rpx，保证任意屏宽下都与卡片左右边缘齐平 */
+  left: 16px;
+  right: 16px;
+  bottom: 24rpx;
+  bottom: calc(24rpx + constant(safe-area-inset-bottom));
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  /* 高度由内容自适应（vant 默认 height: var(--tabbar-height, 50px)） */
+  --tabbar-height: auto;
+  width: auto !important;
+  overflow: hidden;
+  border-radius: 32rpx !important;
+  border: 1rpx solid rgba(0, 0, 0, 0.04) !important;
+  /* 纯白实心：去掉半透明毛玻璃，避免透出下层内容而显得发灰 */
+  background: #ffffff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.06);
+  z-index: 900;
+}
+
+/* 外壳内部的 van-tabbar 只负责内容排布：
+   玻璃材质 / 描边 / 圆角 / 阴影统一由外层 .md-tabbar 承担，避免双层半透明叠加与原视觉不一致。 */
+.md-tabbar__inner {
+  width: 100% !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  /* 内容撑高 + 上下内边距；安全区已由外壳 bottom 处理，避免重复留白 */
+  padding: 12rpx 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* 弹层 / 动作面板 / 对话框 / 提交栏 */
+.van-popup,
+.van-action-sheet,
+.van-dialog,
+.van-submit-bar {
+  background: var(--lg-fill-strong) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border: 1rpx solid var(--lg-border);
+}
+
+/* 卡片 / 表面容器（Vant） */
+.van-card,
+.van-cell-group,
+.van-panel,
+.van-search__content {
+  background: var(--lg-fill) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border: 1rpx solid var(--lg-border);
+  box-shadow: var(--lg-shadow), var(--lg-rim);
+}
+
+/* 页面级通用卡片：保留实心底色以保证可读性，
+   仅叠加液态玻璃的镜面高光边（不透明显隐），避免模拟器无 backdrop-filter 时整页“看不见”。 */
+.card,
+.hero-card,
+.news,
+.entry-btn {
+  border: 1rpx solid var(--lg-border);
+  box-shadow: var(--md-elev-1), var(--lg-rim);
+}
+
+/* FAB：品牌米色玻璃 */
+.md-fab {
+  background: var(--lg-primary-tint);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  border: 1rpx solid var(--lg-border);
+  box-shadow: var(--lg-shadow), var(--lg-rim);
+}
+
+/* =========================================================================
+   全站字体统一为纯黑
+   -------------------------------------------------------------------------
+   MD3 主色 #f8f5ec 是米色，页面改成纯白背景后被当作文字色时几乎不可见。
+   这里在 page 作用域重新声明文字色令牌与 Vant 组件文字变量为 #000000，
+   后定义覆盖先定义；背景、描边、图标、指示条颜色仍沿用原值。
+   ========================================================================= */
+page {
+  --md-on-surface: #000000;
+  --md-on-surface-medium: #000000;
+  --md-on-surface-hint: #000000;
+  --md-on-surface-variant: #000000;
+  --md-on-primary: #000000;
+  --md-on-primary-container: #000000;
+
+  --button-default-color: #000000;
+  --button-primary-color: #000000;
+  --nav-bar-title-text-color: #000000;
+  --nav-bar-text-color: #000000;
+  --tabs-default-color: #000000;
+  --tab-text-color: #000000;
+  --tab-active-text-color: #000000;
+  --tag-text-color: #000000;
+  --search-label-color: #000000;
+  --search-action-text-color: #000000;
+  --field-label-color: #000000;
+  --field-input-text-color: #000000;
+  --field-placeholder-text-color: #000000;
+  --stepper-input-text-color: #000000;
+  --submit-bar-text-color: #000000;
+  --submit-bar-price-color: #000000;
+  --cell-text-color: #000000;
+  --cell-label-color: #000000;
+  --cell-value-color: #000000;
+  --checkbox-label-color: #000000;
+  --radio-label-color: #000000;
+  --tabbar-item-text-color: #000000;
+  --tabbar-item-active-color: #000000;
+
+  color: #000000;
+}

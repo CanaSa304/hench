@@ -1,0 +1,60 @@
+<view class="page">
+  <!-- 可领取的优惠券 -->
+  <view class="head">{{mode === 'select' ? '选择优惠券' : '可领取优惠券'}}</view>
+
+  <block wx:if="{{available.length}}">
+    <view wx:for="{{available}}" wx:key="code" class="coupon">
+      <view class="coupon-left">
+        <view class="coupon-amt">{{item.big}}<text class="coupon-amt-unit">{{item.small}}</text></view>
+        <view class="coupon-cond">{{item.cond}}</view>
+      </view>
+      <view class="coupon-body">
+        <view class="coupon-title">{{item.title}}</view>
+        <view class="coupon-sub">{{item.cond}}</view>
+      </view>
+      <view class="coupon-action">
+        <view
+          class="coupon-btn {{item.owned ? 'coupon-btn-used' : ''}}"
+          hover-class="coupon-btn-hover"
+          bindtap="onClaimTap"
+          data-code="{{item.code}}"
+        >{{item.owned ? '已领取' : '领取'}}</view>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">
+    <text class="empty-emoji">🎟️</text>
+    <text class="empty-text">暂无可领优惠券</text>
+  </view>
+
+  <!-- 我的优惠券 -->
+  <view class="head">{{mode === 'select' ? '我的优惠券（点击选择）' : '我的优惠券'}}</view>
+
+  <block wx:if="{{mine.length}}">
+    <view wx:for="{{mine}}" wx:key="code" class="coupon">
+      <view class="coupon-left">
+        <view class="coupon-amt">{{item.big}}<text class="coupon-amt-unit">{{item.small}}</text></view>
+        <view class="coupon-cond">{{item.cond}}</view>
+      </view>
+      <view class="coupon-body">
+        <view class="coupon-title">{{item.title}}</view>
+        <view class="coupon-sub">{{item.cond}}</view>
+      </view>
+      <view class="coupon-action">
+        <view wx:if="{{item.used}}" class="coupon-btn coupon-btn-used">已使用</view>
+        <view
+          wx:elif="{{mode === 'select'}}"
+          class="coupon-btn"
+          hover-class="coupon-btn-hover"
+          bindtap="onSelectTap"
+          data-code="{{item.code}}"
+        >选择</view>
+        <view wx:else class="coupon-tag">待使用</view>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">
+    <text class="empty-emoji">🎟️</text>
+    <text class="empty-text">还没有领取优惠券</text>
+  </view>
+</view>

@@ -1,0 +1,1 @@
+<mp-html content="{{html}}" container-style="overflow:visible;" bind:linktap="onHtmlTap" copyLink="{{false}}"></mp-html>

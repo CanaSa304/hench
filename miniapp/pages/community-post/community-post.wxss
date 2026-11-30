@@ -1,0 +1,51 @@
+/* 发布晒单页 · Material Design */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--md-bg);
+  padding: 24rpx 32rpx calc(env(safe-area-inset-bottom) + 40rpx);
+}
+.card {
+  background: var(--md-surface);
+  border-radius: var(--md-radius);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--md-elev-1);
+}
+.label { font-size: 26rpx; font-weight: 600; color: #000000; margin-bottom: 16rpx; }
+.input { width: 100%; min-height: 220rpx; font-size: 30rpx; line-height: 1.6; color: #000000; }
+.ph { color: #000000; }
+.line-input { width: 100%; font-size: 28rpx; color: #000000; padding: 12rpx 0; }
+.imgs { display: flex; flex-wrap: wrap; margin-top: 20rpx; }
+.img-wrap { position: relative; width: 160rpx; height: 160rpx; margin: 0 16rpx 16rpx 0; }
+.img { width: 160rpx; height: 160rpx; border-radius: var(--md-radius-sm); }
+.del {
+  position: absolute; right: 0; top: 0; width: 44rpx; height: 44rpx; line-height: 40rpx;
+  text-align: center; border-radius: 50%; background: rgba(0,0,0,0.55); color: #000000; font-size: 32rpx;
+}
+.add {
+  width: 160rpx; height: 160rpx; border-radius: var(--md-radius-sm); border: 2rpx dashed var(--md-outline-variant);
+  color: #000000; font-size: 56rpx; line-height: 156rpx; text-align: center;
+}
+.topics { display: flex; flex-wrap: wrap; }
+.chip {
+  font-size: 24rpx; color: #000000; background: rgba(248,245,236,0.10);
+  border-radius: var(--md-radius-pill); padding: 10rpx 22rpx; margin: 0 14rpx 14rpx 0;
+}
+.chip-on { color: #000000; background: var(--md-primary); font-weight: 500; }
+.row { display: flex; align-items: center; }
+.row .line-input { flex: 1; }
+.mini-btn {
+  font-size: 26rpx; color: #000000; background: var(--md-primary); border-radius: var(--md-radius);
+  padding: 14rpx 28rpx; margin-left: 16rpx;
+}
+.pick { float: right; font-weight: 400; color: #000000; }
+.rate { display: flex; align-items: center; margin-top: 12rpx; }
+.rate-label { font-size: 26rpx; color: #000000; margin-right: 18rpx; }
+.star { font-size: 40rpx; color: #000000; margin-right: 8rpx; }
+.star-on { color: #FFB300; }
+.submit {
+  height: 92rpx; line-height: 92rpx; text-align: center; border-radius: var(--md-radius);
+  background: var(--md-primary); color: #000000; font-size: 32rpx; font-weight: 500; box-shadow: var(--md-elev-1);
+}
+.submit-disabled { background: var(--md-on-surface-hint); box-shadow: none; }

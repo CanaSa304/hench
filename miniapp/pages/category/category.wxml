@@ -1,0 +1,2 @@
+<!-- 整页 HTML 字符串，由 mp-html 渲染（支持内部事件，见 onHtmlTap） -->
+<mp-html content="{{html}}" container-style="overflow:visible;" bind:linktap="onHtmlTap" copyLink="{{false}}"></mp-html>

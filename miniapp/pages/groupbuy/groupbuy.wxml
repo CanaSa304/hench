@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="banner">👥 拼团 · 多人成团更划算</view>
+
+  <view wx:if="{{loading}}" class="empty"><text class="empty-text">加载中…</text></view>
+
+  <block wx:elif="{{activities.length}}">
+    <view wx:for="{{activities}}" wx:key="id" class="card">
+      <view class="card-head">
+        <view class="title">{{item.title}}</view>
+        <view class="tag tag-{{item.status}}">{{statusText[item.status]}}</view>
+      </view>
+      <view class="price-row">
+        <view class="price">¥{{item.group_price}}</view>
+        <view class="stock">成团 {{item.group_size}} 人 · 剩 {{item.remaining}}</view>
+      </view>
+
+      <view class="actions">
+        <view
+          wx:if="{{item.status === 'active'}}"
+          class="btn btn-primary md-tap"
+          hover-class="btn-hover"
+          bindtap="onOpen"
+          data-id="{{item.id}}"
+        >我要开团</view>
+        <view wx:else class="btn btn-disabled">{{item.status === 'upcoming' ? '未开始' : (item.status === 'ended' ? '已结束' : '已暂停')}}</view>
+      </view>
+
+      <!-- 该活动进行中的团 -->
+      <view wx:if="{{groupsByAct[item.id] && groupsByAct[item.id].length}}" class="groups">
+        <view class="groups-head">进行中的团</view>
+        <view wx:for="{{groupsByAct[item.id]}}" wx:for-item="g" wx:key="group_no" class="group">
+          <view class="group-info">
+            <text class="group-no">团号 {{g.group_no}}</text>
+            <text class="group-prog">{{g.paid_count}}/{{g.group_size}} 已付</text>
+          </view>
+          <view
+            wx:if="{{item.status === 'active' && g.remaining > 0}}"
+            class="btn btn-sm btn-primary md-tap"
+            hover-class="btn-hover"
+            bindtap="onJoin"
+            data-no="{{g.group_no}}"
+          >参团</view>
+          <view wx:elif="{{g.success}}" class="group-flag ok">已成团</view>
+          <view wx:elif="{{g.expired}}" class="group-flag fail">已过期</view>
+          <view wx:else class="group-flag">已满员</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <text class="empty-emoji">👥</text>
+    <text class="empty-text">暂无拼团活动</text>
+  </view>
+</view>

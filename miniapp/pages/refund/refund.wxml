@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="hd"><text class="title">申请退款</text></view>
+  <view class="card">
+    <view class="row">
+      <text class="label">退款类型</text>
+      <van-radio-group value="{{type}}" bind:change="onTypeChange">
+        <van-radio name="仅退款">仅退款</van-radio>
+        <van-radio name="退货退款">退货退款</van-radio>
+      </van-radio-group>
+    </view>
+    <van-field
+      value="{{reason}}"
+      bind:input="onReason"
+      type="textarea"
+      placeholder="请描述退款原因～"
+      autosize="{{ { minHeight: 90 } }}"
+      border="{{false}}"
+    />
+  </view>
+  <view class="submit" bindtap="onSubmit">提交申请</view>
+</view>

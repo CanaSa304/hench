@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">品牌增长 · 营销中心</view>
+    <view class="hero-sub">限时秒杀、拼团、分销裂变、品牌直播，一站式拉动转化</view>
+  </view>
+
+  <view class="grid">
+    <view class="cell md-tap" hover-class="cell-hover" bindtap="go" data-page="seckill">
+      <view class="cell-ico">⚡</view>
+      <view class="cell-name">限时秒杀</view>
+      <view class="cell-desc">低价抢购 · 库存有限</view>
+    </view>
+    <view class="cell md-tap" hover-class="cell-hover" bindtap="go" data-page="groupbuy">
+      <view class="cell-ico">👥</view>
+      <view class="cell-name">拼团</view>
+      <view class="cell-desc">多人成团 · 更划算</view>
+    </view>
+    <view class="cell md-tap" hover-class="cell-hover" bindtap="go" data-page="distribution">
+      <view class="cell-ico">💰</view>
+      <view class="cell-name">分销裂变</view>
+      <view class="cell-desc">分享赚佣金</view>
+    </view>
+    <view class="cell md-tap" hover-class="cell-hover" bindtap="go" data-page="live">
+      <view class="cell-ico">📺</view>
+      <view class="cell-name">品牌直播</view>
+      <view class="cell-desc">边看边买</view>
+    </view>
+  </view>
+
+  <view class="tip">提示：秒杀 / 拼团 / 分销的创建与结算在「我的 → 管理后台」中进行。</view>
+</view>

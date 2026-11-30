@@ -1,0 +1,116 @@
+/* 详情页 · Material Design */
+.page {
+  height: 100vh;
+  box-sizing: border-box;
+  background: var(--md-bg);
+  display: flex;
+  flex-direction: column;
+}
+.page-scroll {
+  flex: 1;
+  box-sizing: border-box;
+  padding: 24rpx 32rpx 8rpx;
+}
+
+/* ===== 底部操作栏 ===== */
+.action-bar {
+  flex: none;
+  box-sizing: border-box;
+  padding: 16rpx 32rpx calc(env(safe-area-inset-bottom) + 16rpx);
+  background: var(--md-surface);
+  box-shadow: 0 -1rpx 4rpx rgba(0,0,0,0.10), 0 -2rpx 8rpx rgba(0,0,0,0.08);
+}
+.service-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: var(--md-radius);
+  background: var(--md-primary);
+  color: #000000;
+  font-size: 32rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+  line-height: 1;
+  border: none;
+  box-shadow: var(--md-elev-1);
+}
+.service-btn::after { border: none; }
+.service-btn-hover { background: var(--md-primary-dark); }
+.service-icon { font-size: 36rpx; margin-right: 12rpx; }
+.service-text { font-size: 32rpx; }
+
+/* ===== 头部 ===== */
+.hero {
+  background: var(--md-surface);
+  border: none;
+  border-radius: var(--md-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--md-elev-1);
+}
+.hero-bar {
+  height: 10rpx;
+  background: var(--md-primary);
+}
+.hero-inner {
+  padding: 48rpx 40rpx 44rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hero-emoji {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+  color: #000000;
+}
+.hero-title {
+  font-size: 44rpx;
+  font-weight: 500;
+  color: #000000;
+  line-height: 1.2;
+  letter-spacing: -0.5rpx;
+}
+
+/* ===== 正文 ===== */
+.body {
+  background: var(--md-surface);
+  margin-top: 24rpx;
+  border: none;
+  border-radius: var(--md-radius-lg);
+  padding: 44rpx 40rpx 40rpx;
+  box-shadow: var(--md-elev-1);
+}
+.lead {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #000000;
+  line-height: 1.7;
+  padding-bottom: 32rpx;
+  border-bottom: 1rpx solid var(--md-divider);
+}
+.paras { padding-top: 32rpx; }
+.para {
+  font-size: 30rpx;
+  color: #000000;
+  line-height: 1.95;
+  margin-bottom: 30rpx;
+  text-align: justify;
+}
+.para:last-child { margin-bottom: 0; }
+
+/* 主题强调色统一 */
+.th-blue   { --accent: #f8f5ec; }
+.th-purple { --accent: #f8f5ec; }
+.th-green  { --accent: #f8f5ec; }
+.th-orange { --accent: #f8f5ec; }
+
+/* ===== 空状态 ===== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0;
+}
+.empty-emoji { font-size: 96rpx; margin-bottom: 24rpx; }
+.empty-text { font-size: 28rpx; color: #000000; }

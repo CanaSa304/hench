@@ -1,0 +1,177 @@
+/* 商品详情页：正文由 mp-html 渲染内联样式，本文件负责原生轮播图样式。
+   注意：mp-html 的 node 组件未开启 addGlobalClass，本文件类名不会作用于其内部节点，
+   但这里仍统一使用 gallery-* 前缀，避免与正文样式重名。 */
+
+/* ===== 顶部主图轮播（原生 swiper：跟手灵敏，且支持原生 video） ===== */
+.gallery-wrap {
+  position: relative;
+  padding: 12px 16px 0;
+  background: var(--md-bg);
+}
+.gallery-swiper {
+  /* 固定方形框架：高度 = 内容宽度（750rpx 屏宽 - 左右各 32rpx 内边距 = 686rpx），
+     JS 也会写入同样大小的行内高度，图片一律 aspectFit 居中完整显示，不随图片比例变形。 */
+  height: 686rpx;
+  border-radius: var(--md-radius-lg);
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: var(--md-elev-2);
+}
+.gallery-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gallery-video {
+  /* 视频铺满正方形容器：object-fit="cover" 已在 wxml 中设置，
+     这里保证 width/height 撑满，避免出现留白黑边。 */
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+}
+/* ===== 视频自绘控制层 =====
+   原生 video 的控件（右上角小窗、右下角全屏）无法单独隐藏，已改用 controls=false，
+   这里用 cover-view 只覆盖原生组件所需的必要控件，保持与原生控件接近的观感。 */
+/* 中央点击热区：透明无外观，只占位接收点击（播放键样式已移除） */
+.gallery-video-play {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  background-color: transparent;
+}
+.gallery-video-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background-color: rgba(0, 0, 0, 0.34);
+}
+.gallery-video-btn {
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  width: 24px;
+  height: 22px;
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+}
+/* 暂停图标：两条白色竖条（不用字符，避免不同机型字体缺字） */
+.gallery-video-pause-bar {
+  position: absolute;
+  top: 6px;
+  width: 3px;
+  height: 10px;
+  background-color: #FFFFFF;
+}
+.gallery-video-pause-bar-l {
+  left: 8px;
+}
+.gallery-video-pause-bar-r {
+  left: 13px;
+}
+.gallery-video-play-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 22px;
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: center;
+}
+.gallery-video-time {
+  position: absolute;
+  top: 0;
+  height: 36px;
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 36px;
+}
+.gallery-video-time-cur {
+  left: 36px;
+  width: 40px;
+}
+.gallery-video-time-total {
+  right: 8px;
+  width: 40px;
+  text-align: right;
+}
+.gallery-video-track {
+  position: absolute;
+  left: 80px;
+  right: 52px;
+  top: 17px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.42);
+}
+.gallery-video-track-on {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 3px;
+  border-radius: 2px;
+  background-color: #FFFFFF;
+}
+.gallery-fb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+}
+.gallery-emoji {
+  font-size: 76px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+}
+.gallery-caption {
+  margin-top: 16px;
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  color: #000000;
+  text-align: center;
+}
+.gallery-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+.gallery-dot {
+  /* 用固定占位 + 伪元素横向缩放代替直接改 width，避免每帧触发布局，指示点动画更顺滑 */
+  position: relative;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px;
+  border-radius: 3px;
+  background: var(--md-outline-variant);
+  transition: background-color 0.4s ease;
+}
+.gallery-dot::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0;
+  width: 18px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--md-primary);
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+.gallery-dot-on {
+  background: var(--md-primary);
+}
+.gallery-dot-on::after {
+  transform: scaleX(1);
+}

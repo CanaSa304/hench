@@ -1,0 +1,8 @@
+<!-- 整页改为 HTML 字符串，由 mp-html 渲染（支持内部事件，见 onHtmlTap） -->
+<!-- overflow:visible 让 mp-html 不抢占滚动，整页交给微信 page 自然滚动（同时保证内部 position:fixed 的 FAB/导航栏正常） -->
+<mp-html content="{{html}}" container-style="overflow:visible;" bind:linktap="onHtmlTap" copyLink="{{false}}"></mp-html>
+
+<!-- 贡献星盘（标题 / 热力图 / 图例 / 说明卡）已移除 -->
+
+<!-- 底部预留：高度由悬浮 tabBar 实际占用高度自适应测量（见 utils/tabbarReserve.js） -->
+<view wx:if="{{tabbarReserve > 0}}" style="height: {{tabbarReserve}}px;"></view>

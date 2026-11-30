@@ -1,0 +1,17 @@
+<!-- 整页改为 HTML 字符串，由小程序内置 rich-text 组件渲染 -->
+<mp-html content="{{html}}" container-style="overflow:visible;" bind:linktap="onHtmlTap" copyLink="{{false}}"></mp-html>
+
+<!-- 结算栏用页面原生 view 固定定位：放在 mp-html 内部时 position:fixed 会以内容容器为参照，
+     导致整条栏被顶到屏幕中间；bottom 与悬浮 tabBar 实际占位高度对齐 -->
+<view wx:if="{{items.length > 0}}" class="checkout-bar" style="bottom: {{tabbarReserve}}px;">
+  <view class="checkout-right">
+    <view class="total-wrap">
+      <text class="total-label">合计 </text>
+      <text class="total-price">¥{{payable}}</text>
+    </view>
+    <view class="checkout-btn" bindtap="onCheckout">去结算</view>
+  </view>
+</view>
+
+<!-- 底部预留：悬浮 tabBar 实际占用高度（见 utils/tabbarReserve.js） -->
+<view wx:if="{{tabbarReserve > 0}}" style="height: {{tabbarReserve}}px;"></view>

@@ -1,0 +1,226 @@
+/* 登录页 · Material Design */
+.page {
+  min-height: 100vh;
+  background: var(--md-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 0 40rpx calc(60rpx + env(safe-area-inset-bottom));
+}
+
+.status-bar { height: 88rpx; }
+
+.header {
+  margin-top: 40rpx;
+  margin-bottom: 80rpx;
+}
+
+/* 品牌标志 */
+.logo {
+  width: 152rpx;
+  height: 112rpx;
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.5rpx;
+  color: #000000;
+}
+
+.subtitle {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #000000;
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tip {
+  margin-top: 28rpx;
+  text-align: left;
+  font-size: 26rpx;
+  color: #000000;
+}
+
+/* 微信登录：品牌绿，圆角 + 阴影 + 水波纹 */
+.wechat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: var(--md-radius);
+  background: #07c160;
+  color: #000000;
+  font-size: 32rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+  border: none;
+  box-shadow: var(--md-elev-1);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.18s ease;
+}
+.wechat-btn:active { box-shadow: var(--md-elev-4); }
+.wechat-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+  border: none;
+}
+.wechat-btn:active::after { opacity: 0.12; }
+
+.wechat-icon {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  text-align: center;
+  border-radius: var(--md-radius-sm);
+  background: #fff;
+  color: #07c160;
+  font-size: 24rpx;
+  font-weight: 700;
+  margin-right: 16rpx;
+}
+
+.wechat-text { line-height: 96rpx; }
+
+/* ===================== 首次登录 · 全屏白色授权弹窗 ===================== */
+.auth-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  background: #ffffff;
+  box-sizing: border-box;
+  padding: 0 48rpx calc(48rpx + env(safe-area-inset-bottom));
+  padding-top: calc(88rpx + env(safe-area-inset-top));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.auth-body {
+  width: 100%;
+  max-width: 640rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 48rpx;
+}
+
+.auth-logo {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: var(--md-radius);
+  background: var(--md-primary);
+  color: #000000;
+  font-size: 56rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+  box-shadow: var(--md-elev-2);
+}
+
+.auth-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #000000;
+  letter-spacing: -0.5rpx;
+}
+
+.auth-desc {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: #000000;
+  text-align: center;
+}
+
+.auth-avatar {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  padding: 0;
+  margin: 56rpx 0 0;
+  background: #F3EDF7;
+  border: 2rpx dashed #CAC4D0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: normal;
+  overflow: hidden;
+}
+.auth-avatar::after { border: none; }
+.auth-avatar-img { width: 180rpx; height: 180rpx; border-radius: 50%; }
+.auth-avatar-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #000000;
+}
+.auth-plus { font-size: 52rpx; line-height: 1; }
+.auth-avatar-text { font-size: 22rpx; margin-top: 8rpx; }
+
+.auth-hint {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #000000;
+}
+
+.auth-nickname {
+  width: 100%;
+  box-sizing: border-box;
+  height: 96rpx;
+  margin-top: 40rpx;
+  background: #F3EDF7;
+  border-radius: 20rpx;
+  padding: 0 28rpx;
+  font-size: 30rpx;
+  color: #000000;
+  text-align: center;
+}
+.auth-ph { color: #000000; }
+
+.auth-submit {
+  width: 100%;
+  height: 96rpx;
+  margin-top: 48rpx;
+  border-radius: 24rpx;
+  background: #f8f5ec;
+  color: #000000;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--md-elev-1);
+}
+.auth-submit::after { border: none; }
+
+.auth-skip {
+  margin-top: 28rpx;
+  padding: 12rpx 24rpx;
+  font-size: 26rpx;
+  color: #000000;
+}

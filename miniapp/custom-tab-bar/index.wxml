@@ -1,0 +1,20 @@
+<!-- 外壳 .md-tabbar 负责悬浮定位与毛玻璃材质，同时给页面提供可测量的真实高度 -->
+<view class="md-tabbar">
+  <van-tabbar
+    custom-class="md-tabbar__inner"
+    active="{{selected}}"
+    bind:change="onChange"
+    active-color="#000000"
+    inactive-color="#000000"
+    border="{{false}}"
+    fixed="{{false}}"
+    safe-area-inset-bottom="{{false}}"
+    z-index="{{900}}"
+  >
+    <van-tabbar-item
+      wx:for="{{list}}"
+      wx:key="index"
+      icon="{{item.icon}}"
+    >{{item.text}}</van-tabbar-item>
+  </van-tabbar>
+</view>

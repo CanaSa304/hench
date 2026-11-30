@@ -1,0 +1,50 @@
+/* 身份组页 · Material Design */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--md-bg);
+  padding: 0 0 calc(100rpx + env(safe-area-inset-bottom) + 30rpx);
+}
+
+.head {
+  padding: 44rpx 32rpx 12rpx;
+}
+.title { font-size: 44rpx; font-weight: 500; color: #000000; letter-spacing: -0.5rpx; }
+.subtitle { font-size: 26rpx; color: #000000; margin-top: 8rpx; }
+
+/* 资料卡片 */
+.card {
+  background: var(--md-surface);
+  margin: 24rpx 32rpx 20rpx;
+  border: none;
+  border-radius: var(--md-radius);
+  box-shadow: var(--md-elev-1);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 28rpx;
+  border-bottom: 1rpx solid var(--md-divider);
+}
+.row:last-child { border-bottom: none; }
+.label { font-size: 30rpx; font-weight: 500; color: #000000; }
+.value { font-size: 28rpx; color: #000000; }
+
+/* 管理员入口 */
+.admin-bar { margin: 24rpx 32rpx 20rpx; }
+.btn-admin {
+  width: 100%;
+  background: var(--md-primary);
+  color: #000000;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--md-radius);
+  line-height: 2.8;
+  box-shadow: var(--md-elev-1);
+}
+.btn-admin::after { border: none; }
+.btn-admin:active { background: var(--md-primary-dark); }
+
+.tip { font-size: 24rpx; color: #000000; margin-top: 18rpx; line-height: 1.5; padding: 0 32rpx; }

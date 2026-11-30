@@ -1,0 +1,111 @@
+<view class="page">
+  <view class="hd">
+    <text class="title">发票管理</text>
+    <text class="sub">电子发票 · 开票后发送至接收邮箱</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <!-- 已申请：展示发票状态 -->
+  <view wx:if="{{!loading && invoice}}" class="card">
+    <view class="card-hd">
+      <text class="card-title">发票申请</text>
+      <van-tag plain type="{{ invoice.status === 'issued' ? 'success' : 'warning' }}">
+        {{ invoice.status === 'issued' ? '已开具' : (invoice.status === 'rejected' ? '已拒绝' : '待开票') }}
+      </van-tag>
+    </view>
+    <van-cell-group border="{{false}}">
+      <van-cell title="发票类型" value="{{ invoice.type === 'company' ? '企业增值税普通发票' : '个人' }}" />
+      <van-cell title="发票抬头" value="{{ invoice.title }}" />
+      <van-cell wx:if="{{invoice.type === 'company'}}" title="纳税人识别号" value="{{ invoice.tax_no }}" />
+      <van-cell title="接收邮箱" value="{{ invoice.email }}" />
+      <van-cell wx:if="{{invoice.content}}" title="发票内容" value="{{ invoice.content }}" />
+      <van-cell wx:if="{{invoice.issued_no}}" title="发票号码" value="{{ invoice.issued_no }}" />
+      <van-cell wx:if="{{invoice.issued_at}}" title="开票时间" value="{{ invoice.issued_at }}" />
+    </van-cell-group>
+    <view wx:if="{{invoice.status === 'issued'}}" class="tip ok">电子发票已开具，请查收邮箱 {{invoice.email}}</view>
+    <view wx:else class="tip">商家正在审核开票，预计 1-3 个工作日内完成。</view>
+  </view>
+
+  <!-- 未申请：展示表单 -->
+  <view wx:if="{{!loading && !invoice && order && (order.status === 'paid' || order.status === 'shipped' || order.status === 'completed')}}" class="card">
+    <view class="card-hd">
+      <text class="card-title">申请发票</text>
+      <text class="order-no">订单 {{order.order_no}}</text>
+    </view>
+
+    <view class="field-label">发票类型</view>
+    <van-radio-group value="{{type}}" bind:change="onTypeChange" class="radio-group">
+      <van-radio name="personal" class="radio">个人</van-radio>
+      <van-radio name="company" class="radio">企业</van-radio>
+    </van-radio-group>
+
+    <van-field
+      value="{{title}}"
+      bind:input="onTitle"
+      label="发票抬头"
+      placeholder="{{ type === 'company' ? '请填写单位名称' : '个人 / 姓名' }}"
+      border="{{false}}"
+      class="field"
+    />
+    <van-field
+      wx:if="{{type === 'company'}}"
+      value="{{taxNo}}"
+      bind:input="onTaxNo"
+      label="税号"
+      placeholder="纳税人识别号"
+      border="{{false}}"
+      class="field"
+    />
+    <van-field
+      value="{{email}}"
+      bind:input="onEmail"
+      label="接收邮箱"
+      placeholder="用于接收电子发票"
+      border="{{false}}"
+      class="field"
+    />
+    <van-field
+      value="{{content}}"
+      bind:input="onContent"
+      label="发票内容"
+      type="textarea"
+      placeholder="选填，如：办公用品 / 材料费"
+      autosize="{{ { minHeight: 60 } }}"
+      border="{{false}}"
+      class="field"
+    />
+
+    <view class="submit {{submitting ? 'disabled' : ''}}" bindtap="onSubmit">
+      {{submitting ? '提交中…' : '提交申请'}}
+    </view>
+  </view>
+
+  <!-- 订单不可开票提示 -->
+  <view wx:if="{{!loading && !invoice && order && order.status === 'pending'}}" class="card">
+    <view class="tip">订单支付完成后可申请电子发票。</view>
+  </view>
+
+  <!-- 我的发票 -->
+  <view wx:if="{{!loading && myInvoices.length}}" class="card">
+    <view class="card-hd"><text class="card-title">我的发票</text></view>
+    <view
+      wx:for="{{myInvoices}}"
+      wx:key="invoice_no"
+      class="inv-item"
+      data-id="{{item.order_id}}"
+      bindtap="goDetail"
+    >
+      <view class="inv-row">
+        <text class="inv-type">{{ item.type === 'company' ? '企业' : '个人' }}</text>
+        <text class="inv-title">{{ item.title }}</text>
+      </view>
+      <view class="inv-row inv-sub">
+        <text>订单 {{item.order_no}}</text>
+        <text class="{{ item.status === 'issued' ? 'st-ok' : 'st-wait' }}">
+          {{ item.status === 'issued' ? '已开具' : (item.status === 'rejected' ? '已拒绝' : '待开票') }}
+        </text>
+      </view>
+    </view>
+  </view>
+</view>

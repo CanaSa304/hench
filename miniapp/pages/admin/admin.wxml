@@ -1,0 +1,246 @@
+<view class="page">
+  <view class="hd">
+    <text class="title">商家后台</text>
+    <text class="sub">库存预警 · 发票审核 · 评价回复 · 运费模板</text>
+  </view>
+
+  <view wx:if="{{!isAdmin}}" class="empty">
+    <text class="empty-emoji">🔒</text>
+    <text class="empty-text">仅管理员可访问商家后台</text>
+  </view>
+
+  <block wx:if="{{isAdmin}}">
+    <van-tabs active="{{activeTab}}" bind:change="onTab" color="#f8f5ec" line-width="40px">
+      <van-tab title="库存预警">
+        <view class="stat-row">
+          <view class="stat"><text class="stat-num">{{lowTotal}}</text><text class="stat-label">预警项</text></view>
+          <view class="stat"><text class="stat-num danger">{{outOfStock}}</text><text class="stat-label">已售罄</text></view>
+          <view class="stat"><text class="stat-num warn">{{lowCount}}</text><text class="stat-label">低库存</text></view>
+        </view>
+
+        <view wx:if="{{lowStock.length === 0}}" class="empty-sm">暂无库存预警 🎉</view>
+
+        <view wx:for="{{lowStock}}" wx:key="pid" class="card">
+          <view class="card-top">
+            <text class="pname">{{item.emoji}} {{item.product_name}}</text>
+            <van-tag plain type="{{ item.level === 'out' ? 'danger' : 'warning' }}">
+              {{ item.level === 'out' ? '已售罄' : '低库存' }}
+            </van-tag>
+          </view>
+          <view class="meta">
+            <text>规格：{{item.variant_name}}</text>
+            <text class="stock {{ item.level === 'out' ? 'danger' : 'warn' }}">剩余 {{item.stock}} 件（阈值 {{item.low_stock_threshold}}）</text>
+          </view>
+          <view class="card-actions">
+            <van-button size="small" type="primary" data-item="{{item}}" bind:click="openRestock">补货</van-button>
+          </view>
+        </view>
+      </van-tab>
+
+      <van-tab title="发票审核">
+        <view wx:if="{{invoices.length === 0}}" class="empty-sm">暂无发票申请</view>
+        <view wx:for="{{invoices}}" wx:key="invoice_no" class="card">
+          <view class="card-top">
+            <text class="pname">{{item.title}}</text>
+            <van-tag plain type="{{ item.status === 'issued' ? 'success' : (item.status === 'rejected' ? 'danger' : 'warning') }}">
+              {{ item.status === 'issued' ? '已开具' : (item.status === 'rejected' ? '已拒绝' : '待开票') }}
+            </van-tag>
+          </view>
+          <view class="meta">
+            <text>{{ item.type === 'company' ? '企业' : '个人' }} · 订单 {{item.order_no}}</text>
+            <text>邮箱：{{item.email}}</text>
+          </view>
+          <view wx:if="{{item.tax_no}}" class="meta"><text>税号：{{item.tax_no}}</text></view>
+          <view wx:if="{{item.content}}" class="meta"><text>内容：{{item.content}}</text></view>
+          <view class="card-actions">
+            <van-button wx:if="{{item.status === 'pending'}}" size="small" type="primary" data-item="{{item}}" bind:click="openInvoice">开票</van-button>
+            <text wx:else class="issued-no">发票号：{{item.issued_no || '—'}}</text>
+          </view>
+        </view>
+      </van-tab>
+
+      <van-tab title="评价回复">
+        <view wx:if="{{reviews.length === 0}}" class="empty-sm">暂无评价</view>
+        <view wx:for="{{reviews}}" wx:key="id" class="card">
+          <view class="card-top">
+            <text class="pname">{{item.nickname}}</text>
+            <text class="stars">{{item.stars}}</text>
+          </view>
+          <view class="meta"><text>商品：{{item.pid}}</text></view>
+          <view class="content">{{item.content}}</view>
+          <view wx:if="{{item.merchant_reply}}" class="reply-show">
+            <text class="reply-tag">商家回复</text>{{item.merchant_reply}}
+          </view>
+          <view class="card-actions">
+            <van-button size="small" type="info" data-item="{{item}}" bind:click="openReply">
+              {{ item.merchant_reply ? '修改回复' : '回复' }}
+            </van-button>
+          </view>
+        </view>
+      </van-tab>
+
+      <van-tab title="运费模板">
+        <view class="card-actions" style="padding:0 0 12px;">
+          <van-button size="small" type="primary" bind:click="openFreight">新建运费模板</van-button>
+        </view>
+
+        <view wx:if="{{freightTemplates.length === 0}}" class="empty-sm">暂无运费模板</view>
+        <view wx:for="{{freightTemplates}}" wx:key="id" class="card">
+          <view class="card-top">
+            <text class="pname">{{item.name}}</text>
+            <van-tag plain type="{{ item.enabled ? 'success' : 'default' }}">{{ item.enabled ? '启用中' : '已停用' }}</van-tag>
+          </view>
+          <view class="meta">
+            <text>{{ item.charge_mode === 'weight' ? '按重量' : '按件' }} · 首{{ item.charge_mode === 'weight' ? '重' : '件' }} ¥{{item.first_fee}} · 续{{ item.charge_mode === 'weight' ? '重' : '件' }} ¥{{item.add_fee}}</text>
+            <text>包邮门槛 ¥{{item.free_threshold}}{{ item.max_fee > 0 ? ' · 封顶 ¥' + item.max_fee : '' }}</text>
+          </view>
+          <view class="meta">
+            <text wx:for="{{freightRules}}" wx:for-item="r" wx:key="id" wx:if="{{r.template_id === item.id}}">
+              · {{r.province || '全国'}}{{r.city ? ' ' + r.city : ''}}{{r.surcharge > 0 ? ' 附加¥' + r.surcharge : ''}}{{r.free_threshold === 0 ? ' 不包邮' : ''}}
+            </text>
+          </view>
+          <view class="card-actions">
+            <van-button wx:if="{{!item.is_default}}" size="small" data-id="{{item.id}}" bind:click="onFreightDefault">设为默认</van-button>
+            <van-tag wx:else type="primary">默认模板</van-tag>
+            <van-button size="small" type="info" data-item="{{item}}" bind:click="openFreightRule">加地区规则</van-button>
+            <van-button size="small" type="warning" data-item="{{item}}" bind:click="onFreightToggle">{{ item.enabled ? '停用' : '启用' }}</van-button>
+            <van-button size="small" type="danger" data-item="{{item}}" bind:click="onFreightDelete">删除</van-button>
+          </view>
+        </view>
+      </van-tab>
+
+      <van-tab title="营销管理">
+        <view class="mkt-bar">
+          <view class="mkt-sub {{mktSub==='seckill'?'on':''}}" bindtap="switchMkt" data-sub="seckill">秒杀</view>
+          <view class="mkt-sub {{mktSub==='groupbuy'?'on':''}}" bindtap="switchMkt" data-sub="groupbuy">拼团</view>
+          <view class="mkt-sub {{mktSub==='live'?'on':''}}" bindtap="switchMkt" data-sub="live">直播</view>
+          <view class="mkt-sub {{mktSub==='distribution'?'on':''}}" bindtap="switchMkt" data-sub="distribution">分销</view>
+        </view>
+
+        <view class="card-actions" style="padding:12px 0;">
+          <van-button wx:if="{{mktSub==='seckill'}}" size="small" type="primary" bind:click="openMkt" data-type="seckill">新建秒杀</van-button>
+          <van-button wx:if="{{mktSub==='groupbuy'}}" size="small" type="primary" bind:click="openMkt" data-type="groupbuy">新建拼团</van-button>
+          <van-button wx:if="{{mktSub==='live'}}" size="small" type="primary" bind:click="openMkt" data-type="live">新建直播</van-button>
+        </view>
+
+        <block wx:if="{{mktSub==='seckill'}}">
+          <view wx:if="{{seckillActs.length===0}}" class="empty-sm">暂无秒杀活动</view>
+          <view wx:for="{{seckillActs}}" wx:key="id" class="card">
+            <view class="card-top"><text class="pname">{{item.title}}</text><van-tag plain type="{{item.status==='active'?'success':(item.status==='ended'?'default':'warning')}}">{{item.status}}</van-tag></view>
+            <view class="meta"><text>秒杀价 ¥{{item.seckill_price}} · 剩 {{item.remaining}}/{{item.total_stock}} · 限购 {{item.per_limit}}</text></view>
+            <view class="card-actions">
+              <van-button size="small" type="{{item.enabled?'warning':'primary'}}" data-id="{{item.id}}" data-enabled="{{item.enabled}}" bind:click="toggleSeckill">{{item.enabled?'暂停':'启用'}}</van-button>
+            </view>
+          </view>
+        </block>
+
+        <block wx:if="{{mktSub==='groupbuy'}}">
+          <view wx:if="{{groupbuyActs.length===0}}" class="empty-sm">暂无拼团活动</view>
+          <view wx:for="{{groupbuyActs}}" wx:key="id" class="card">
+            <view class="card-top"><text class="pname">{{item.title}}</text><van-tag plain type="{{item.status==='active'?'success':(item.status==='ended'?'default':'warning')}}">{{item.status}}</van-tag></view>
+            <view class="meta"><text>拼团价 ¥{{item.group_price}} · {{item.group_size}}人团 · 剩 {{item.remaining}}</text></view>
+            <view class="card-actions">
+              <van-button size="small" type="{{item.enabled?'warning':'primary'}}" data-id="{{item.id}}" data-enabled="{{item.enabled}}" bind:click="toggleGroupbuy">{{item.enabled?'暂停':'启用'}}</van-button>
+            </view>
+          </view>
+        </block>
+
+        <block wx:if="{{mktSub==='live'}}">
+          <view wx:if="{{liveRooms.length===0}}" class="empty-sm">暂无直播间</view>
+          <view wx:for="{{liveRooms}}" wx:key="id" class="card">
+            <view class="card-top"><text class="pname">{{item.title}}</text><van-tag plain type="{{item.status==='live'?'success':(item.status==='ended'?'default':'warning')}}">{{item.status}}</van-tag></view>
+            <view class="meta"><text>主播 {{item.anchor}} · {{item.viewers}} 在线</text></view>
+            <view class="card-actions">
+              <van-button wx:if="{{item.status!=='live'}}" size="small" type="primary" data-id="{{item.id}}" bind:click="liveStart">开播</van-button>
+              <van-button wx:if="{{item.status==='live'}}" size="small" type="danger" data-id="{{item.id}}" bind:click="liveEnd">下播</van-button>
+            </view>
+          </view>
+        </block>
+
+        <block wx:if="{{mktSub==='distribution'}}">
+          <view wx:if="{{distOrders.length===0}}" class="empty-sm">暂无分销订单</view>
+          <view wx:for="{{distOrders}}" wx:key="order_no" class="card">
+            <view class="card-top"><text class="pname">{{item.order_no}}</text><van-tag plain type="{{item.status==='settled'?'success':(item.status==='cancelled'?'danger':'warning')}}">{{item.status}}</van-tag></view>
+            <view class="meta"><text>分销商 {{item.distributor}} · 佣金 ¥{{item.commission}}</text></view>
+            <view class="card-actions">
+              <van-button wx:if="{{item.status==='pending'}}" size="small" type="primary" data-no="{{item.order_no}}" bind:click="settleDist">结算佣金</van-button>
+            </view>
+          </view>
+        </block>
+      </van-tab>
+    </van-tabs>
+  </block>
+
+  <!-- 通用弹窗 -->
+  <van-popup show="{{popup !== ''}}" position="bottom" bind:close="closePopup" round>
+    <view class="popup">
+      <view class="popup-hd">
+        <text wx:if="{{popup === 'restock'}}">补货 · {{popupItem.emoji}} {{popupItem.product_name}}</text>
+        <text wx:elif="{{popup === 'invoice'}}">开具发票 · {{popupItem.title}}</text>
+        <text wx:elif="{{popup === 'reply'}}">回复评价</text>
+        <text wx:elif="{{popup === 'freight'}}">新建运费模板</text>
+        <text wx:elif="{{popup === 'freightRule'}}">添加地区规则</text>
+        <text wx:elif="{{popup === 'mkt'}}">新建{{ mktType === 'seckill' ? '秒杀' : (mktType === 'groupbuy' ? '拼团' : '直播') }}活动</text>
+      </view>
+
+      <view wx:if="{{popup === 'restock'}}" class="popup-body">
+        <text class="pop-tip">规格：{{popupItem.variant_name}}（当前剩余 {{popupItem.stock}} 件）</text>
+        <van-field value="{{popupInput}}" bind:input="onPopupInput" type="number" label="补货数量" placeholder="请输入数量" border="{{false}}" class="pop-field" />
+      </view>
+
+      <view wx:if="{{popup === 'invoice'}}" class="popup-body">
+        <text class="pop-tip">{{popupItem.type === 'company' ? '企业' : '个人'}} · 订单 {{popupItem.order_no}} · 邮箱 {{popupItem.email}}</text>
+        <van-field value="{{popupInput}}" bind:input="onPopupInput" label="发票号码" placeholder="选填，留空由系统生成" border="{{false}}" class="pop-field" />
+      </view>
+
+      <view wx:if="{{popup === 'reply'}}" class="popup-body">
+        <text class="pop-tip">原评价：{{popupItem.content}}</text>
+        <van-field value="{{popupInput}}" bind:input="onPopupInput" type="textarea" label="回复内容" placeholder="请输入商家回复" autosize="{{ { minHeight: 70 } }}" border="{{false}}" class="pop-field" />
+      </view>
+
+      <view wx:if="{{popup === 'freight'}}" class="popup-body">
+        <text class="pop-tip">运费模板：首{{freightForm.charge_mode === 'weight' ? '重' : '件'}}费用 + 续{{freightForm.charge_mode === 'weight' ? '重' : '件'}} × 续费；包邮门槛填 0 表示不自动包邮</text>
+        <van-field value="{{freightForm.name}}" data-field="name" bind:input="onFormInput" label="模板名称" placeholder="如：标准快递" border="{{false}}" class="pop-field" />
+        <view class="mode-row">
+          <van-button size="small" type="{{ freightForm.charge_mode === 'piece' ? 'primary' : 'default' }}" data-mode="piece" bind:click="onMode">按件计费</van-button>
+          <van-button size="small" type="{{ freightForm.charge_mode === 'weight' ? 'primary' : 'default' }}" data-mode="weight" bind:click="onMode">按重量计费</van-button>
+        </view>
+        <van-field value="{{freightForm.first_qty}}" data-field="first_qty" bind:input="onFormInput" type="digit" label="首件/首重" placeholder="1" border="{{false}}" class="pop-field" />
+        <van-field value="{{freightForm.first_fee}}" data-field="first_fee" bind:input="onFormInput" type="digit" label="首费(元)" placeholder="12" border="{{false}}" class="pop-field" />
+        <van-field value="{{freightForm.add_qty}}" data-field="add_qty" bind:input="onFormInput" type="digit" label="续件/续重" placeholder="1" border="{{false}}" class="pop-field" />
+        <van-field value="{{freightForm.add_fee}}" data-field="add_fee" bind:input="onFormInput" type="digit" label="续费(元)" placeholder="5" border="{{false}}" class="pop-field" />
+        <van-field value="{{freightForm.free_threshold}}" data-field="free_threshold" bind:input="onFormInput" type="digit" label="包邮门槛" placeholder="199" border="{{false}}" class="pop-field" />
+        <van-field value="{{freightForm.max_fee}}" data-field="max_fee" bind:input="onFormInput" type="digit" label="封顶运费" placeholder="0 表示不封顶" border="{{false}}" class="pop-field" />
+      </view>
+
+      <view wx:if="{{popup === 'freightRule'}}" class="popup-body">
+        <text class="pop-tip">为「{{popupItem.name}}」添加地区规则；首费 / 续费填 0 表示沿用模板</text>
+        <van-field value="{{ruleForm.province}}" data-field="rule.province" bind:input="onFormInput" label="省份" placeholder="如：新疆" border="{{false}}" class="pop-field" />
+        <van-field value="{{ruleForm.city}}" data-field="rule.city" bind:input="onFormInput" label="城市" placeholder="可留空，表示全省" border="{{false}}" class="pop-field" />
+        <van-field value="{{ruleForm.first_fee}}" data-field="rule.first_fee" bind:input="onFormInput" type="digit" label="首费(元)" placeholder="0" border="{{false}}" class="pop-field" />
+        <van-field value="{{ruleForm.add_fee}}" data-field="rule.add_fee" bind:input="onFormInput" type="digit" label="续费(元)" placeholder="0" border="{{false}}" class="pop-field" />
+        <van-field value="{{ruleForm.surcharge}}" data-field="rule.surcharge" bind:input="onFormInput" type="digit" label="偏远附加" placeholder="15" border="{{false}}" class="pop-field" />
+        <van-field value="{{ruleForm.free_threshold}}" data-field="rule.free_threshold" bind:input="onFormInput" type="digit" label="包邮门槛" placeholder="0 表示不包邮" border="{{false}}" class="pop-field" />
+      </view>
+
+      <view wx:if="{{popupErr}}" class="pop-err">{{popupErr}}</view>
+
+      <view wx:if="{{popup === 'mkt'}}" class="popup-body">
+        <text class="pop-tip">类型：{{mktType === 'seckill' ? '限时秒杀' : (mktType === 'groupbuy' ? '拼团' : '品牌直播')}}</text>
+        <van-field value="{{mktForm.title}}" data-field="title" bind:input="onMktInput" label="活动标题" placeholder="如：周末特惠秒杀" border="{{false}}" class="pop-field" />
+        <van-field value="{{mktForm.pid}}" data-field="pid" bind:input="onMktInput" label="商品编号" placeholder="如 DEMO-SK" border="{{false}}" class="pop-field" />
+        <van-field value="{{mktForm.price}}" data-field="price" bind:input="onMktInput" type="digit" label="{{mktType==='live' ? '推荐价' : '活动价(元)'}}" placeholder="99" border="{{false}}" class="pop-field" />
+        <van-field wx:if="{{mktType !== 'live'}}" value="{{mktForm.stock}}" data-field="stock" bind:input="onMktInput" type="digit" label="库存" placeholder="100" border="{{false}}" class="pop-field" />
+        <van-field wx:if="{{mktType==='seckill'}}" value="{{mktForm.per_limit}}" data-field="per_limit" bind:input="onMktInput" type="digit" label="每人限购" placeholder="1" border="{{false}}" class="pop-field" />
+        <van-field wx:if="{{mktType==='groupbuy'}}" value="{{mktForm.group_size}}" data-field="group_size" bind:input="onMktInput" type="digit" label="成团人数" placeholder="3" border="{{false}}" class="pop-field" />
+        <van-field wx:if="{{mktType==='groupbuy'}}" value="{{mktForm.valid_hours}}" data-field="valid_hours" bind:input="onMktInput" type="digit" label="有效小时" placeholder="24" border="{{false}}" class="pop-field" />
+        <van-field wx:if="{{mktType==='live'}}" value="{{mktForm.anchor}}" data-field="anchor" bind:input="onMktInput" label="主播名" placeholder="HENCH 官方主播" border="{{false}}" class="pop-field" />
+      </view>
+
+      <view class="popup-actions">
+        <van-button size="small" bind:click="closePopup">取消</van-button>
+        <van-button size="small" type="primary" loading="{{submitting}}" bind:click="confirmPopup">确定</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view>

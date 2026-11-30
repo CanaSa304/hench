@@ -1,0 +1,2 @@
+/* 分类导购页：整页由 mp-html 渲染，样式以内联形式写在 category.js 的 PAGE_WXSS 中 */
+page { background: #FFFFFF; }

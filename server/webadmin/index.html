@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#151827" />
+  <title>HENCH · 运营后台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 启动占位：本地有登录态时先静默恢复，避免闪一下登录框 -->
+  <div id="boot-view" class="boot-view">
+    <div class="boot-inner">
+      <div class="brand-logo lg">H</div>
+      <div class="brand">HENCH</div>
+      <div class="brand-sub">正在恢复登录状态…</div>
+    </div>
+  </div>
+
+  <!-- 登录视图 -->
+  <div id="login-view" class="login-view hidden">
+    <div class="login-bg" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+      <span class="grid-lines"></span>
+    </div>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo">H</div>
+        <div>
+          <div class="brand">HENCH</div>
+          <div class="brand-sub">品牌电商 · 运营后台</div>
+        </div>
+      </div>
+      <form id="login-form" class="login-form">
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="8" r="3.4" />
+            <path d="M4.8 20c.6-3.6 3.5-5.6 7.2-5.6s6.6 2 7.2 5.6" />
+          </svg>
+          <input id="login-username" type="text" placeholder="管理员账号" autocomplete="username"
+                 spellcheck="false" autocapitalize="off" required />
+        </div>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="4.5" y="10.5" width="15" height="9.5" rx="2.5" />
+            <path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" />
+          </svg>
+          <input id="login-password" type="password" placeholder="密码" autocomplete="current-password" required />
+        </div>
+        <button type="submit" id="login-btn">登 录</button>
+        <div id="login-error" class="error"></div>
+      </form>
+      <p class="login-tip">登录后会记住登录状态，下次打开自动进入<br />账号需先在 manager 服务登记为管理员</p>
+      <div id="init-admin" class="init-admin hidden">
+        <p>当前系统尚未设置管理员，是否将本账号设为首位管理员？</p>
+        <button id="init-admin-btn" type="button">成为首位管理员</button>
+      </div>
+    </div>
+    <div class="login-foot">HENCH Commerce Suite · 运营控制台</div>
+  </div>
+
+  <!-- 主控制台 -->
+  <div id="app-view" class="app-view hidden">
+    <aside class="sidebar">
+      <div class="side-head">
+        <div class="brand-logo">H</div>
+        <div class="side-brand-wrap">
+          <div class="side-brand">HENCH</div>
+          <div class="side-brand-sub">运营控制台</div>
+        </div>
+      </div>
+      <div id="live-dot" class="live-dot off">连接中…</div>
+      <nav>
+        <div class="nav-title">概览</div>
+        <a data-tab="overview" class="active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          <span>数据概览</span>
+        </a>
+        <a data-tab="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>数据报表</span>
+        </a>
+
+        <div class="nav-title">客户服务</div>
+        <a data-tab="customers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6c0 3.9-3.8 7-8.5 7-1.1 0-2.1-.17-3.1-.48L4 20.5l1.7-4A6.6 6.6 0 0 1 3.5 11.6c0-3.9 3.8-7 8.5-7s8.5 3.1 8.5 7z"/><path d="M8.5 11.5h7M8.5 8.5h4.5"/></svg>
+          <span>客户信息</span>
+        </a>
+
+        <div class="nav-title">交易</div>
+        <a data-tab="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg>
+          <span>订单 / 退款 / 发票</span>
+        </a>
+        <a data-tab="distribution">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.4 7.6 10.6 16M15.6 7.6 13.4 16M8.6 6h6.8"/></svg>
+          <span>分销佣金</span>
+        </a>
+
+        <div class="nav-title">商品</div>
+        <a data-tab="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.2 12 3.4 3 8.2v7.6l9 4.8 9-4.8z"/><path d="M3 8.2 12 13l9-4.8M12 13v7.6"/></svg>
+          <span>商品管理</span>
+        </a>
+        <a data-tab="stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.8 8l9.2 4.5L21.2 8z"/><path d="M2.8 8v8l9.2 4.5 9.2-4.5V8"/></svg>
+          <span>库存预警</span>
+        </a>
+        <a data-tab="brands">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 4.8H4.8V12l8.6 8.6a1.7 1.7 0 0 0 2.4 0l4.8-4.8a1.7 1.7 0 0 0 0-2.4z"/><circle cx="8.4" cy="8.4" r="1.3"/></svg>
+          <span>品牌管理</span>
+        </a>
+
+        <div class="nav-title">营销</div>
+        <a data-tab="coupons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13 8v8" stroke-dasharray="2 3"/></svg>
+          <span>优惠券</span>
+        </a>
+        <a data-tab="marketing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13.8h5.4L9.8 21.5 18.5 10h-5.6z"/></svg>
+          <span>秒杀 / 拼团</span>
+        </a>
+        <a data-tab="live">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="12.4" height="12" rx="2.6"/><path d="m15.2 12 6-3.4v6.8z"/></svg>
+          <span>直播管理</span>
+        </a>
+        <a data-tab="recommend">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/></svg>
+          <span>推荐运营</span>
+        </a>
+
+        <div class="nav-title">内容</div>
+        <a data-tab="reviews">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4 21l1.6-4.1a6.9 6.9 0 0 1-2.1-4.7c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></svg>
+          <span>评价管理</span>
+        </a>
+        <a data-tab="community">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.4 9.5h17.2M3.4 14.5h17.2M12 3a15 15 0 0 1 0 18A15 15 0 0 1 12 3z"/></svg>
+          <span>社区运营</span>
+        </a>
+
+        <div class="nav-title">用户</div>
+        <a data-tab="users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3.4"/><path d="M3 20c.5-3.6 3.2-5.6 6.5-5.6S15.5 16.4 16 20"/><path d="M16.5 4.8a3.2 3.2 0 0 1 0 6.2M18 14.6c2 .5 3.3 2.2 3.6 4.6"/></svg>
+          <span>用户管理</span>
+        </a>
+        <a data-tab="verify">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 5 5.4v6.1c0 4.3 2.9 7.7 7 9.4 4.1-1.7 7-5.1 7-9.4V5.4z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg>
+          <span>实名审核</span>
+        </a>
+        <a data-tab="members">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 3.4 8.5h11.2L21 8l-4.6 3.2L12 5.4 7.6 11.2z"/><path d="M6.8 19.6h10.4"/></svg>
+          <span>会员管理</span>
+        </a>
+
+        <div class="nav-title">履约 / 系统</div>
+        <a data-tab="flags">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><circle cx="16" cy="12" r="3"/></svg>
+          <span>功能开关</span>
+        </a>
+        <a data-tab="freight">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 6.5h10.4v9.8H2.8z"/><path d="M13.2 9.5h3.9l3.1 3.2v3.6h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+          <span>运费模板</span>
+        </a>
+        <a data-tab="staff">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.2" cy="7.6" r="3.2"/><path d="M2.8 19.4c.4-3.3 2.9-5.2 5.9-5.2 1.4 0 2.6.4 3.6 1.1"/><circle cx="17.2" cy="15.8" r="2.6"/><path d="m17.2 11.6.9 1.6 1.8.3-1.3 1.3.3 1.8-1.7-.9-1.7.9.3-1.8-1.3-1.3 1.8-.3z"/></svg>
+          <span>权限管理</span>
+        </a>
+        <a data-tab="system">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h4l2.2-5.4 3.4 10.8 2.3-5.4h6.8"/></svg>
+          <span>服务监控</span>
+        </a>
+      </nav>
+      <div class="side-foot">
+        <div class="side-user">
+          <div class="avatar-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.4" r="3.4"/><path d="M5 20c.6-3.5 3.4-5.4 7-5.4s6.4 1.9 7 5.4"/></svg>
+          </div>
+          <div class="side-user-meta">
+            <div id="admin-name" class="admin-name"></div>
+            <div class="side-role">管理员</div>
+          </div>
+        </div>
+        <button id="switch-account-btn" class="link-btn" title="切换账号">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8.2" r="3.4"/><path d="M4.4 19.6c.5-3.4 2.9-5.4 5.6-5.4s5.1 2 5.6 5.4"/><path d="M17 7.6h4l-1.6-1.6M21 7.6l-1.6 1.6"/><path d="M21 16.4h-4l1.6 1.6M17 16.4l1.6-1.6"/></svg>
+          <span>切换账号</span>
+        </button>
+      </div>
+    </aside>
+    <main class="content">
+      <section id="tab-overview" class="tab-pane active"></section>
+      <section id="tab-reports" class="tab-pane"></section>
+      <section id="tab-orders" class="tab-pane"></section>
+      <section id="tab-distribution" class="tab-pane"></section>
+      <section id="tab-products" class="tab-pane"></section>
+      <section id="tab-stock" class="tab-pane"></section>
+      <section id="tab-brands" class="tab-pane"></section>
+      <section id="tab-coupons" class="tab-pane"></section>
+      <section id="tab-marketing" class="tab-pane"></section>
+      <section id="tab-live" class="tab-pane"></section>
+      <section id="tab-recommend" class="tab-pane"></section>
+      <section id="tab-reviews" class="tab-pane"></section>
+      <section id="tab-community" class="tab-pane"></section>
+      <section id="tab-users" class="tab-pane"></section>
+      <section id="tab-customers" class="tab-pane"></section>
+      <section id="tab-verify" class="tab-pane"></section>
+      <section id="tab-members" class="tab-pane"></section>
+      <section id="tab-flags" class="tab-pane"></section>
+      <section id="tab-freight" class="tab-pane"></section>
+      <section id="tab-staff" class="tab-pane"></section>
+      <section id="tab-system" class="tab-pane"></section>
+    </main>
+  </div>
+
+  <!-- 通用弹窗 -->
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

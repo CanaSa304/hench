@@ -1,0 +1,191 @@
+/* 聊天页 · Material Design 3 */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--md-bg);
+}
+
+/* 时间提示 */
+.time-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #000000;
+  padding: 20rpx 0 10rpx;
+}
+
+/* 消息列表 */
+.msg-list {
+  flex: 1;
+  padding: 20rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.msg-space { height: 20rpx; }
+
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28rpx;
+}
+
+.msg-row.self {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  border: none;
+  background: var(--md-primary-container);
+  color: #000000;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.msg-fail {
+  font-size: 22rpx;
+  color: var(--md-error);
+  margin-top: 8rpx;
+  align-self: flex-end;
+  font-weight: 500;
+}
+
+.msg-row.self .msg-fail { align-self: flex-start; }
+
+.bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  max-width: 62%;
+  margin: 0 18rpx;
+  min-width: 0;
+}
+
+/* MD3 气泡：16dp 圆角，单侧 8dp 小圆角 */
+.bubble {
+  max-width: 100%;
+  padding: 18rpx 22rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  border-radius: var(--md-corner-lg);
+  word-break: break-all;
+  box-sizing: border-box;
+}
+
+/* 对方：surface-variant 填充 */
+.bubble-other {
+  background-color: var(--md-surface-variant);
+  color: #000000;
+  border-top-left-radius: var(--md-corner-sm);
+}
+
+/* 自己：primary-container 色调气泡（MD3 标志性柔和色） */
+.bubble-self {
+  background-color: var(--md-primary-container);
+  color: #000000;
+  border-top-right-radius: var(--md-corner-sm);
+}
+
+.bubble.is-pending { opacity: 0.55; }
+.bubble.is-failed { box-shadow: 0 0 0 2rpx var(--md-error); }
+
+/* 加载 / 错误 */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+.state-text { font-size: 26rpx; color: #000000; }
+.state-actions { display: flex; margin-top: 20rpx; }
+.state-actions .state-retry { margin-right: 20rpx; }
+
+/* MD3 描边按钮 */
+.state-retry {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: #000000;
+  padding: 10rpx 40rpx;
+  border: 2rpx solid var(--md-outline);
+  border-radius: var(--md-corner-full);
+  font-weight: 500;
+  background: transparent;
+}
+.state-retry:active { background: var(--md-primary-container); }
+
+/* 页面容器：让消息区自然滚动，输入栏固定底部 */
+.chat-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.chat-scroll {
+  width: 100%;
+}
+
+/* 输入栏（原生，固定在底部） */
+.input-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background-color: var(--md-surface);
+  border-top: 1rpx solid var(--md-outline-variant);
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.voice-icon,
+.plus-icon {
+  font-size: 40rpx;
+  width: 60rpx;
+  text-align: center;
+  flex-shrink: 0;
+  color: #000000;
+}
+
+/* MD3 填充文本框 */
+.msg-input {
+  flex: 1;
+  height: 72rpx;
+  margin: 0 12rpx;
+  padding: 0 24rpx;
+  background-color: var(--md-surface-variant);
+  border: none;
+  border-radius: var(--md-corner-full);
+  font-size: 28rpx;
+  color: #000000;
+}
+.msg-input:focus { box-shadow: 0 0 0 2rpx var(--md-primary); }
+
+.input-placeholder { color: #000000; }
+
+/* MD3 发送按钮：填充、扁平、药丸 */
+.send-btn {
+  height: 72rpx;
+  padding: 0 28rpx;
+  border-radius: var(--md-corner-full);
+  background-color: var(--md-primary);
+  color: #000000;
+  font-size: 28rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+.send-btn.send-active {
+  background-color: var(--md-primary-dark);
+}

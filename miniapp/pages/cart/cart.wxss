@@ -1,0 +1,149 @@
+/* 购物车 · Material Design */
+.cart-page {
+  min-height: 100vh;
+  background: var(--md-bg);
+  /* 只预留结算栏高度；悬浮 tabBar 由页面底部占位 view 动态撑开 */
+  padding-bottom: 150rpx;
+}
+
+/* ===== 空状态 ===== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+.empty-emoji { font-size: 120rpx; }
+.empty-text { font-size: 30rpx; color: #000000; margin: 30rpx 0 40rpx; }
+.empty-btn {
+  background: var(--md-primary);
+  color: #000000;
+  border-radius: var(--md-radius);
+  border: none;
+  font-weight: 500;
+  box-shadow: var(--md-elev-1);
+  padding: 0 48rpx;
+  line-height: 2.6;
+}
+.empty-btn:active { background: var(--md-primary-dark); }
+
+/* ===== 商品列表 ===== */
+.cart-list { padding: 24rpx 32rpx; }
+.cart-item {
+  display: flex;
+  align-items: center;
+  background: var(--md-surface);
+  border: none;
+  border-radius: var(--md-radius);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--md-elev-1);
+}
+.item-visual {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--md-radius);
+  background: var(--md-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.item-emoji { font-size: 64rpx; }
+.item-body { flex: 1; margin-left: 22rpx; min-width: 0; }
+.item-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #000000;
+  display: block;
+}
+.item-spec {
+  font-size: 24rpx;
+  color: #000000;
+  margin: 8rpx 0 18rpx;
+  display: block;
+}
+.item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.item-price { font-size: 32rpx; font-weight: 700; color: #000000; }
+
+/* 数量步进器 */
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 2rpx solid var(--md-divider);
+  border-radius: var(--md-radius);
+  overflow: hidden;
+}
+.step-btn {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #000000;
+  background: var(--md-surface);
+}
+.step-btn:active { background: var(--md-primary); color: #000000; }
+.step-num {
+  min-width: 64rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #000000;
+}
+.item-remove {
+  font-size: 36rpx;
+  padding: 10rpx 6rpx 10rpx 16rpx;
+  margin-left: 8rpx;
+  color: #000000;
+}
+
+/* ===== 底部结算栏（页面原生 view，bottom 由 tabbarReserve 覆盖） ===== */
+.checkout-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  background: var(--md-surface);
+  /* 左右留白用 px：与 mp-html 内 .cart-list 的 16px 完全一致（rpx 会随屏宽缩放，导致错位） */
+  padding: 18rpx 16px;
+  /* 顶部原灰色分隔阴影改为白色（与页面/结算栏同为纯白，视觉上不再出现灰线） */
+  box-shadow: 0 -1rpx 4rpx #ffffff, 0 -2rpx 8rpx #ffffff;
+}
+.checkout-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.total-wrap { margin-right: 24rpx; }
+.total-label { font-size: 26rpx; color: #000000; }
+.total-price { font-size: 36rpx; font-weight: 700; color: #000000; }
+.checkout-btn {
+  background: var(--md-primary);
+  color: #000000;
+  border-radius: var(--md-radius);
+  border: none;
+  font-weight: 500;
+  box-shadow: var(--md-elev-1);
+  padding: 0 40rpx;
+  line-height: 2.4;
+}
+.checkout-btn:active { background: var(--md-primary-dark); }
+
+/* 通用蓝色按钮（统一为主色） */
+.btn-blue {
+  background: var(--md-primary) !important;
+  color: #000000 !important;
+  border-radius: var(--md-radius) !important;
+  border: none !important;
+}
+.btn-blue::after { border: none; }

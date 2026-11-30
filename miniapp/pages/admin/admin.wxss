@@ -1,0 +1,50 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  padding: 16px 12px calc(env(safe-area-inset-bottom) + 24px);
+}
+.hd { padding: 4px 4px 12px; }
+.title { display: block; font-size: 20px; font-weight: 600; color: #000000; }
+.sub { display: block; font-size: 12px; color: #000000; margin-top: 4px; }
+
+.empty { display: flex; flex-direction: column; align-items: center; padding: 100px 0; }
+.empty-emoji { font-size: 48px; margin-bottom: 12px; }
+.empty-text { font-size: 14px; color: #000000; }
+.empty-sm { text-align: center; color: #000000; padding: 40px 0; font-size: 14px; }
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 10px 4px;
+  box-shadow: 0 1rpx 2rpx rgba(0,0,0,0.08), 0 1rpx 3rpx rgba(0,0,0,0.10);
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; }
+.pname { font-size: 15px; font-weight: 500; color: #000000; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stars { color: #FFB300; font-size: 13px; }
+.meta { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 13px; color: #000000; }
+.stock.danger { color: #B3261E; }
+.stock.warn { color: #ED6C02; }
+.content { margin-top: 8px; font-size: 14px; color: #000000; line-height: 1.6; }
+.reply-show { margin-top: 8px; background: #F3EDF7; border-radius: 12px; padding: 8px 10px; font-size: 13px; color: #000000; }
+.reply-tag { color: #000000; font-weight: 600; margin-right: 6px; }
+
+.card-actions { display: flex; justify-content: flex-end; margin-top: 10px; gap: 10px; align-items: center; }
+.issued-no { font-size: 12px; color: #000000; }
+
+.stat-row { display: flex; gap: 10px; margin: 4px 4px 0; }
+.stat { flex: 1; background: #fff; border-radius: 14px; padding: 14px 0; text-align: center; box-shadow: 0 1rpx 2rpx rgba(0,0,0,0.08); }
+.stat-num { display: block; font-size: 22px; font-weight: 700; color: #000000; }
+.stat-num.danger { color: #B3261E; }
+.stat-num.warn { color: #ED6C02; }
+.stat-label { display: block; font-size: 12px; color: #000000; margin-top: 4px; }
+
+.popup { padding: 20px 18px calc(env(safe-area-inset-bottom) + 20px); }
+.popup-hd { font-size: 16px; font-weight: 600; color: #000000; margin-bottom: 12px; }
+.popup-body { margin-bottom: 8px; }
+.mode-row { display: flex; gap: 12px; margin: 6px 0 10px; }
+.pop-tip { display: block; font-size: 13px; color: #000000; margin-bottom: 10px; line-height: 1.6; }
+.pop-field { background: #F3EDF7; border-radius: 12px; padding: 4px 10px; margin-bottom: 6px; }
+.pop-err { color: #B3261E; font-size: 13px; margin: 6px 0; }
+.popup-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; }

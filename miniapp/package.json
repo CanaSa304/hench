@@ -1,0 +1,9 @@
+{
+  "name": "hench-miniapp",
+  "version": "1.0.0",
+  "description": "HENCH 微信小程序 - 基于 Vant Weapp 的 Material Design 实现",
+  "dependencies": {
+    "@vant/weapp": "^1.11.7",
+    "mp-html": "^2.5.2"
+  }
+}

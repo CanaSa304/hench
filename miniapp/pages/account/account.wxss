@@ -1,0 +1,104 @@
+/* 账号子页面 · Material Design */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--md-bg);
+  padding: 0 0 calc(100rpx + env(safe-area-inset-bottom) + 30rpx);
+}
+
+/* 账号头部 */
+.account-head {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 32rpx;
+  background: var(--md-surface);
+  box-shadow: var(--md-elev-2);
+}
+.account-info { margin-left: 24rpx; display: flex; flex-direction: column; }
+.account-name { font-size: 36rpx; font-weight: 500; color: #000000; letter-spacing: -0.5rpx; }
+.account-sub { font-size: 26rpx; color: #000000; margin-top: 8rpx; }
+
+/* 卡片 */
+.card {
+  background: var(--md-surface);
+  margin: 24rpx 32rpx;
+  border: none;
+  border-radius: var(--md-radius);
+  box-shadow: var(--md-elev-1);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 28rpx;
+  border-bottom: 1rpx solid var(--md-divider);
+}
+.row:last-child { border-bottom: none; }
+.label { font-size: 30rpx; font-weight: 500; color: #000000; }
+.row-right { display: flex; align-items: center; }
+.value { font-size: 28rpx; color: #000000; margin-right: 12rpx; }
+.arrow { font-size: 36rpx; color: #000000; }
+
+/* 头像 */
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  border: none;
+  background: var(--md-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.avatar-lg { width: 110rpx; height: 110rpx; }
+.avatar-img { width: 100%; height: 100%; }
+.avatar-emoji { font-size: 52rpx; color: #000000; }
+
+/* 退出登录 */
+.logout-wrap { padding: 24rpx 32rpx; }
+.btn-logout {
+  width: 100%;
+  background: transparent;
+  color: #000000;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: 2rpx solid var(--md-primary);
+  border-radius: var(--md-radius);
+}
+.btn-logout::after { border: none; }
+.btn-logout:active { background: rgba(25, 118, 210, 0.08); }
+
+/* 账号安全表单 */
+.card-form { padding: 12rpx 28rpx 24rpx; }
+.form-title { font-size: 30rpx; font-weight: 500; color: #000000; padding: 22rpx 0 8rpx; }
+.form-row { display: flex; align-items: center; justify-content: space-between; padding: 20rpx 0; border-bottom: 1rpx solid var(--md-divider); }
+.form-row.col { flex-direction: column; align-items: stretch; }
+.form-row.col .label { margin-bottom: 12rpx; }
+.field {
+  width: 100%;
+  box-sizing: border-box;
+  height: 76rpx;
+  line-height: 76rpx;
+  padding: 0 20rpx;
+  background: var(--md-surface-2);
+  border: none;
+  border-radius: var(--md-radius);
+  font-size: 28rpx;
+  color: #000000;
+}
+.btn-save {
+  margin-top: 24rpx;
+  width: 100%;
+  background: var(--md-primary);
+  color: #000000;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--md-radius);
+  box-shadow: var(--md-elev-1);
+}
+.btn-save::after { border: none; }
+.btn-save:active { background: var(--md-primary-dark); }
+.divider { height: 1rpx; background: var(--md-divider); margin: 28rpx 0 8rpx; }

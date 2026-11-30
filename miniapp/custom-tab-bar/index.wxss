@@ -1,0 +1,68 @@
+/* 自定义 tabBar 是独立自定义组件（样式默认 isolated），app.wxss 里的 class
+   选择器可能不生效，因此外壳/内层的样式在这里再声明一份，保证一定能命中。
+   宽度与首页卡片对齐：首页正文 .content 的左右内边距是 16px（见 pages/index/index.js
+   的 PAGE_WXSS），这里左右同样留 16px，任意屏宽下都与卡片左右边缘齐平。
+   颜色用字面量：组件不在 page 节点下，拿不到 page 作用域的 CSS 变量。 */
+
+/* 外壳：悬浮定位 + 纯白实心表面 + 独立圆角，同时给页面提供可测量的真实高度 */
+.md-tabbar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 24rpx;
+  bottom: calc(24rpx + constant(safe-area-inset-bottom));
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  /* 高度交给内容自适应：vant 里是 height: var(--tabbar-height, 50px)，
+     置为 auto 后由「图标 + 文字 + 上下内边距」撑开，不再写死 50px */
+  --tabbar-height: auto;
+  box-sizing: border-box;
+  width: auto !important;
+  overflow: hidden;
+  border-radius: 32rpx !important;
+  border: 1rpx solid rgba(0, 0, 0, 0.04) !important;
+  /* 纯白实心：不再做半透明毛玻璃，避免透出下层内容而显得发灰 */
+  background: #ffffff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.06);
+  z-index: 900;
+}
+
+/* 内部 van-tabbar 只负责内容排布：玻璃材质 / 描边 / 圆角 / 阴影由外壳承担 */
+.md-tabbar__inner {
+  width: 100% !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  /* 上下内边距取代固定高度，内容（图标 + 文字）自然撑开；
+     同时覆盖 .van-tabbar--safe 的 env(safe-area-inset-bottom)：
+     安全区由外壳的 bottom 统一处理，这里再留一次会让栏底出现一大块空白 */
+  padding: 12rpx 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* 底部栏按键：文字/图标统一黑色，米色只用作激活药丸等强调色。
+   组件拿不到 page 作用域的 CSS 变量，这里用字面量再声明一份。 */
+.md-tabbar {
+  --tabbar-item-active-color: #000000;
+  --tabbar-item-text-color: #000000;
+}
+.md-tabbar .van-tabbar-item--active::before {
+  content: "";
+  position: absolute;
+  top: 10rpx;
+  bottom: 10rpx;
+  left: 16rpx;
+  right: 16rpx;
+  background: #f8f5ec;
+  border-radius: 999rpx;
+  z-index: 0;
+}
+.md-tabbar .van-tabbar-item__icon,
+.md-tabbar .van-tabbar-item__text {
+  position: relative;
+  z-index: 1;
+}

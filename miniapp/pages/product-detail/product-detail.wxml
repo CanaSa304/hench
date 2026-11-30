@@ -1,0 +1,87 @@
+<!-- 顶部主图轮播：原生 swiper（手势跟手、灵敏），视频固定放在最后一屏 -->
+<view wx:if="{{slides.length}}" class="gallery-wrap">
+  <swiper
+    class="gallery-swiper"
+    style="height: {{galleryHeight}}px;"
+    duration="400"
+    easing-function="easeInOutCubic"
+    circular="{{slides.length > 1}}"
+    autoplay="{{autoplay}}"
+    interval="1750"
+    bindchange="onGalleryChange"
+    bindtouchstart="onGalleryTouchStart"
+    bindtouchend="onGalleryTouchEnd"
+    bindtouchcancel="onGalleryTouchEnd"
+  >
+    <swiper-item wx:for="{{slides}}" wx:key="key">
+      <!-- 视频屏：原生控件右上角的「小窗」和右下角的「全屏」图标由微信客户端注入，
+           没有任何属性可以单独隐藏，因此关闭原生控件（controls=false），
+           改由下方的 cover-view 自绘播放键 / 时间 / 进度条（覆盖原生 video 只能用 cover-view）。 -->
+      <block wx:if="{{item.type === 'video'}}">
+        <!-- 不设 poster：由 video 组件默认以视频首帧作为封面（object-fit="cover" 铺满方形框）；
+             不自动播放，切到该屏时停留在首帧静帧，等用户点击播放。 -->
+        <video
+          id="galleryVideo"
+          class="gallery-video"
+          src="{{item.src}}"
+          controls="{{false}}"
+          loop
+          autoplay="{{false}}"
+          object-fit="cover"
+          show-center-play-btn="{{false}}"
+          show-fullscreen-btn="{{false}}"
+          show-progress="{{false}}"
+          enable-progress-gesture="{{false}}"
+          enable-play-gesture="{{false}}"
+          bindplay="onVideoPlay"
+          bindpause="onVideoPause"
+          bindloadedmetadata="onVideoLoadedMeta"
+          bindtimeupdate="onVideoTimeUpdate"
+          binderror="onVideoError"
+        ></video>
+        <!-- 中央点击热区：不渲染任何可见外观（无圆圈、无箭头），仅保留点击播放 -->
+        <cover-view
+          wx:if="{{!videoPlaying}}"
+          class="gallery-video-play"
+          style="{{videoPlayStyle}}"
+          bindtap="onVideoToggle"
+        ></cover-view>
+        <!-- 底部控制条：播放 / 暂停、当前时间、进度、总时长 -->
+        <cover-view class="gallery-video-bar" bindtap="onVideoSeek">
+          <cover-view class="gallery-video-btn" catchtap="onVideoToggle">
+            <cover-view wx:if="{{videoPlaying}}" class="gallery-video-pause-bar gallery-video-pause-bar-l"></cover-view>
+            <cover-view wx:if="{{videoPlaying}}" class="gallery-video-pause-bar gallery-video-pause-bar-r"></cover-view>
+            <cover-view wx:if="{{!videoPlaying}}" class="gallery-video-play-icon">▶</cover-view>
+          </cover-view>
+          <cover-view class="gallery-video-time gallery-video-time-cur">{{videoTimeText}}</cover-view>
+          <cover-view class="gallery-video-track">
+            <cover-view class="gallery-video-track-on" style="width: {{videoPercent}}%;"></cover-view>
+          </cover-view>
+          <cover-view class="gallery-video-time gallery-video-time-total">{{videoDurationText}}</cover-view>
+        </cover-view>
+      </block>
+      <image
+        wx:elif="{{item.type === 'img'}}"
+        class="gallery-img"
+        src="{{item.src}}"
+        mode="aspectFit"
+        lazy-load="{{true}}"
+        bindtap="onGalleryTap"
+      ></image>
+      <view wx:else class="gallery-fb" style="background: {{item.grad}};" bindtap="onGalleryTap">
+        <text class="gallery-emoji">{{item.emoji || '📦'}}</text>
+        <text wx:if="{{item.caption}}" class="gallery-caption">{{item.caption}}</text>
+      </view>
+    </swiper-item>
+  </swiper>
+  <view wx:if="{{slides.length > 1}}" class="gallery-dots">
+    <view
+      wx:for="{{slides}}"
+      wx:key="key"
+      class="gallery-dot {{slideIndex === index ? 'gallery-dot-on' : ''}}"
+    ></view>
+  </view>
+</view>
+
+<!-- 其余内容（价格 / 规格 / 底部操作栏）仍由 mp-html 渲染 -->
+<mp-html content="{{html}}" container-style="overflow:visible;" bind:linktap="onHtmlTap" copyLink="{{false}}"></mp-html>

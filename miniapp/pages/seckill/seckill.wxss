@@ -1,0 +1,46 @@
+.page { min-height: 100vh; box-sizing: border-box; padding: 16px; }
+
+.banner {
+  background: linear-gradient(135deg, var(--md-error), var(--md-tertiary));
+  color: #fff;
+  border-radius: var(--md-corner-lg);
+  padding: 20rpx 24rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: var(--md-elev-1);
+}
+
+.card {
+  background: var(--md-surface);
+  border-radius: var(--md-corner-lg);
+  box-shadow: var(--md-elev-1);
+  border: 1rpx solid var(--lg-border);
+  padding: 24rpx;
+  margin-top: 20rpx;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; }
+.title { font-size: 30rpx; font-weight: 600; color: #000000; }
+.tag { font-size: 20rpx; padding: 4rpx 14rpx; border-radius: var(--md-corner-full); color: #000000; }
+.tag-active { background: var(--md-primary); }
+.tag-upcoming { background: var(--md-secondary); }
+.tag-ended { background: var(--md-on-surface-hint); }
+.tag-paused { background: var(--md-outline); }
+
+.price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 16rpx; }
+.price { font-size: 40rpx; font-weight: 700; color: var(--md-error); }
+.stock { font-size: 22rpx; color: #000000; }
+
+.bar { height: 12rpx; background: var(--md-surface-variant); border-radius: var(--md-corner-full); overflow: hidden; margin-top: 16rpx; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--md-error), var(--md-tertiary)); border-radius: var(--md-corner-full); }
+.bar-text { font-size: 20rpx; color: #000000; margin-top: 8rpx; }
+
+.actions { margin-top: 20rpx; }
+.btn { display: inline-block; padding: 14rpx 40rpx; border-radius: var(--md-corner-full); font-size: 26rpx; font-weight: 500; }
+.btn-primary { background: var(--md-primary); color: #000000; }
+.btn-hover { opacity: 0.85; }
+.btn-disabled { background: var(--md-surface-2); color: #000000; }
+
+.empty { display: flex; flex-direction: column; align-items: center; padding: 80rpx 0; }
+.empty-emoji { font-size: 64rpx; }
+.empty-text { font-size: 26rpx; color: #000000; margin-top: 16rpx; }

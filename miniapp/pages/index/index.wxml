@@ -1,0 +1,5 @@
+<!-- 首页：整页静态背景图，原有文字与模块已隐藏 -->
+<view class="home">
+  <image class="home-bg" src="/pages/index/images/home-bg.jpg" mode="widthFix"></image>
+  <view class="tabbar-space" style="height: {{tabbarReserve}}px;"></view>
+</view>

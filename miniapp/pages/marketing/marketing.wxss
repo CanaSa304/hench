@@ -1,0 +1,37 @@
+.page { min-height: 100vh; box-sizing: border-box; padding: 16px; }
+
+.hero {
+  background: linear-gradient(135deg, var(--md-primary), var(--md-tertiary));
+  border-radius: var(--md-corner-xl);
+  padding: 28rpx 28rpx 32rpx;
+  color: #fff;
+  box-shadow: var(--md-elev-2);
+}
+.hero-title { font-size: 38rpx; font-weight: 700; }
+.hero-sub { font-size: 24rpx; opacity: 0.9; margin-top: 12rpx; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+.cell {
+  background: var(--md-surface);
+  border-radius: var(--md-corner-lg);
+  box-shadow: var(--md-elev-1);
+  padding: 28rpx 24rpx;
+  border: 1rpx solid var(--lg-border);
+}
+.cell-hover { opacity: 0.85; }
+.cell-ico { font-size: 52rpx; }
+.cell-name { font-size: 30rpx; font-weight: 600; color: #000000; margin-top: 12rpx; }
+.cell-desc { font-size: 22rpx; color: #000000; margin-top: 6rpx; }
+
+.tip {
+  margin-top: 28rpx;
+  font-size: 22rpx;
+  color: #000000;
+  text-align: center;
+  line-height: 1.6;
+}

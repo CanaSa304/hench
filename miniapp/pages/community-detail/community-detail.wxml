@@ -1,0 +1,53 @@
+<view class="page" wx:if="{{post}}">
+  <view class="card">
+    <view class="head">
+      <view class="avatar">{{post.nickname}}</view>
+      <view class="head-body">
+        <text class="author">{{post.nickname}}</text>
+        <text class="time">{{post.created_at}}</text>
+      </view>
+      <view class="del" wx:if="{{mine}}" bindtap="onDeletePost">删除</view>
+    </view>
+
+    <view class="title" wx:if="{{post.title}}">{{post.title}}</view>
+    <view class="content">{{post.content}}</view>
+
+    <view class="imgs" wx:if="{{imageUrls.length > 0}}">
+      <image class="img" wx:for="{{imageUrls}}" wx:key="*this" src="{{item}}" mode="aspectFill" />
+    </view>
+
+    <view class="topics" wx:if="{{post.topics.length > 0}}">
+      <text class="chip" wx:for="{{post.topics}}" wx:key="*this">#{{item}}</text>
+    </view>
+
+    <view class="product" wx:if="{{post.pid}}" bindtap="onOpenProduct">
+      <text class="product-text">🛍 {{post.product_name || post.pid}}</text>
+      <text class="product-go">查看详情 ›</text>
+    </view>
+
+    <view class="foot">
+      <view class="ft-item {{post.liked ? 'ft-on' : ''}}" bindtap="onLike">
+        {{post.liked ? '♥' : '♡'}} {{post.like_count}} 赞
+      </view>
+      <text class="ft-item">💬 {{post.comment_count}} 评论</text>
+      <text class="ft-item">👁 {{post.view_count}} 浏览</text>
+    </view>
+  </view>
+
+  <view class="comments">
+    <view class="cmt-title">全部评论（{{comments.length}}）</view>
+    <view class="cmt" wx:for="{{comments}}" wx:key="id">
+      <view class="cmt-head">
+        <text class="cmt-name">{{item.nickname}}</text>
+        <text class="cmt-time">{{item.created_at}}</text>
+      </view>
+      <view class="cmt-content">{{item.content}}</view>
+    </view>
+    <view class="cmt-empty" wx:if="{{comments.length === 0}}">还没有评论，来说两句～</view>
+  </view>
+</view>
+
+<view class="bar">
+  <input class="bar-input" placeholder="说点什么…" placeholder-class="bar-ph" value="{{input}}" bindinput="onInput" />
+  <view class="bar-btn {{input ? '' : 'bar-btn-off'}}" bindtap="onSubmitComment">{{submitting ? '发送中' : '发送'}}</view>
+</view>

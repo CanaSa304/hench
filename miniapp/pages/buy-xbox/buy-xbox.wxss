@@ -1,0 +1,95 @@
+/* 频道占位页 · Material Design */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--md-bg);
+  padding: 24rpx 32rpx calc(env(safe-area-inset-bottom) + 40rpx);
+}
+
+.hero {
+  background: var(--md-surface);
+  border: none;
+  border-radius: var(--md-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--md-elev-1);
+}
+.hero-bar { height: 10rpx; background: var(--md-primary); }
+.hero-inner {
+  padding: 40rpx 40rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hero-title {
+  font-size: 44rpx;
+  font-weight: 500;
+  color: #000000;
+  line-height: 1.15;
+  letter-spacing: -0.5rpx;
+}
+.hero-subtitle {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #000000;
+}
+
+.section-title {
+  margin: 48rpx 0 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+  color: #000000;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 64rpx;
+  height: 4rpx;
+  background: var(--md-primary);
+  margin-top: 12rpx;
+}
+
+.empty {
+  margin-top: 60rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #000000;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.post-item {
+  background: var(--md-surface);
+  border: none;
+  border-radius: var(--md-radius);
+  padding: 32rpx 32rpx 28rpx;
+  box-shadow: var(--md-elev-1);
+  transition: box-shadow 0.18s ease;
+}
+.post-item:active { box-shadow: var(--md-elev-4); }
+.post-content {
+  font-size: 30rpx;
+  line-height: 1.65;
+  color: #000000;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.post-meta {
+  margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.post-author {
+  font-size: 24rpx;
+  color: #000000;
+  font-weight: 500;
+}
+.post-time {
+  font-size: 22rpx;
+  color: #000000;
+}

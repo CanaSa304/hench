@@ -1,0 +1,6 @@
+<!-- 整页改为 HTML 字符串，由小程序内置 rich-text 组件渲染 -->
+<!-- overflow:visible 让整页交给微信 page 自然滚动（mp-html 默认 _root 会 overflow-y:hidden 锁死滚动）
+     padding:0 去掉组件 _root 自带的 1px 上下内边距，否则紫色导航栏与紫色 .topbar 之间会露出一条白色细线 -->
+<mp-html content="{{html}}" container-style="padding:0;overflow:visible;" bind:linktap="onHtmlTap" copyLink="{{false}}"></mp-html>
+<!-- 底部预留：高度由悬浮 tabBar 实际占用高度自适应测量（见 utils/tabbarReserve.js） -->
+<view wx:if="{{tabbarReserve > 0}}" style="height: {{tabbarReserve}}px;"></view>

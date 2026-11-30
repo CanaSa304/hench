@@ -1,0 +1,183 @@
+/* 会话列表页 · Material Design */
+.contact-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  /* 透出纯白 page 底色；仅保留安全区，内容延伸到悬浮栏之下 */
+  background: transparent;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== 搜索 ===== */
+.search-box {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  margin: 20rpx 32rpx 12rpx;
+  padding: 0 24rpx;
+  background: var(--md-surface);
+  border: none;
+  border-radius: var(--md-radius-pill);
+  box-shadow: var(--md-elev-1);
+  box-sizing: border-box;
+}
+.search-icon { font-size: 28rpx; margin-right: 14rpx; color: #000000; }
+.search-input { flex: 1; font-size: 27rpx; color: #000000; height: 80rpx; }
+.search-ph { color: #000000; }
+.search-clear {
+  font-size: 26rpx;
+  color: #000000;
+  padding: 0 8rpx;
+}
+
+/* ===== 未读概览 ===== */
+.list-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6rpx 32rpx 18rpx;
+}
+.lb-text { font-size: 24rpx; color: #000000; font-weight: 500; }
+.lb-action { font-size: 24rpx; color: #000000; font-weight: 600; }
+
+/* ===== 会话列表 ===== */
+.chat-list {
+  background: var(--md-surface);
+  margin: 0 32rpx;
+  border: none;
+  border-radius: var(--md-radius);
+  overflow: hidden;
+  box-shadow: var(--md-elev-1);
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--md-divider);
+}
+.chat-item:last-child { border-bottom: none; }
+.chat-item-hover { background: rgba(25, 118, 210, 0.06); }
+
+.avatar-wrap {
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  border: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.avatar-text {
+  font-size: 34rpx;
+  color: #000000;
+  font-weight: 700;
+}
+.badge {
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  border-radius: var(--md-radius-pill);
+  background: var(--md-primary);
+  border: 2rpx solid var(--md-surface);
+  color: #000000;
+  font-size: 20rpx;
+  line-height: 30rpx;
+  text-align: center;
+}
+
+.chat-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 22rpx;
+}
+.chat-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chat-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #000000;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chat-time {
+  font-size: 22rpx;
+  color: #000000;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+.chat-line-sub { margin-top: 12rpx; }
+.chat-msg {
+  flex: 1;
+  min-width: 0;
+  font-size: 25rpx;
+  color: #000000;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chat-msg.is-draft { color: #000000; }
+.mute { font-size: 22rpx; margin-left: 12rpx; flex-shrink: 0; }
+
+/* ===== 加载 / 错误 ===== */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+.state-text { font-size: 26rpx; color: #000000; }
+.state-actions { display: flex; margin-top: 20rpx; }
+.state-actions .state-retry { margin-right: 20rpx; }
+
+.state-retry {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: #000000;
+  padding: 10rpx 40rpx;
+  border: 2rpx solid var(--md-primary);
+  border-radius: var(--md-radius);
+  font-weight: 500;
+  background: transparent;
+}
+.state-retry:active { background: rgba(25, 118, 210, 0.08); }
+
+/* ===== 空状态 ===== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+.empty-emoji { font-size: 110rpx; }
+.empty-text { font-size: 28rpx; color: #000000; margin-top: 24rpx; }
+
+.empty-actions { margin-top: 40rpx; }
+.empty-btn {
+  display: inline-block;
+  padding: 16rpx 56rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #000000;
+  background: var(--md-primary);
+  border-radius: var(--md-radius);
+  box-shadow: var(--md-elev-1);
+}
+.empty-btn:active { background: var(--md-primary-dark); }
+
+.list-tip {
+  text-align: center;
+  font-size: 22rpx;
+  color: #000000;
+  padding: 30rpx 0;
+}

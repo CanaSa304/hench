@@ -1,0 +1,139 @@
+/* 个人主页 · Material Design */
+.page {
+  height: 100vh;
+  box-sizing: border-box;
+  background: transparent;
+  color: #000000;
+  /* 纯白底色由 app.wxss 统一控制；仅保留安全区，内容全幅延伸到悬浮玻璃栏之下 */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== 顶栏 ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 32rpx;
+  background: var(--md-surface);
+  box-shadow: var(--md-elev-2);
+}
+.tb-icon { font-size: 34rpx; color: #000000; }
+.tb-user { display: flex; align-items: center; }
+.tb-name { font-size: 30rpx; font-weight: 500; color: #000000; margin-left: 14rpx; }
+.tb-actions { display: flex; align-items: center; }
+.tb-bell { position: relative; margin: 0 28rpx; }
+.badge {
+  position: absolute;
+  top: -10rpx;
+  right: -14rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  line-height: 28rpx;
+  text-align: center;
+  font-size: 18rpx;
+  color: #000000;
+  background: var(--md-primary);
+  border-radius: var(--md-radius-pill);
+  padding: 0 6rpx;
+}
+
+/* ===== 头像（圆形） ===== */
+.avatar {
+  border-radius: 50%;
+  background: var(--md-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.avatar-emoji { font-size: 40rpx; color: #000000; }
+.avatar-sm { width: 56rpx; height: 56rpx; }
+.avatar-lg { width: 160rpx; height: 160rpx; }
+.avatar-lg .avatar-emoji { font-size: 100rpx; color: #000000; }
+.avatar-img { width: 100%; height: 100%; }
+
+/* ===== 选项卡（Material 下划线指示） ===== */
+.ptabs {
+  display: flex;
+  border-bottom: 1rpx solid var(--md-divider);
+  padding: 0 28rpx;
+  background: var(--md-surface);
+}
+.ptab {
+  padding: 24rpx 22rpx;
+  font-size: 28rpx;
+  color: #000000;
+  border-bottom: 4rpx solid transparent;
+  font-weight: 500;
+}
+.ptab-active {
+  font-weight: 600;
+  color: #000000;
+  border-bottom-color: var(--md-primary);
+}
+
+/* ===== 个人信息 ===== */
+.profile-head {
+  display: flex;
+  align-items: center;
+  padding: 44rpx 32rpx 32rpx;
+  background: var(--md-surface);
+  border-bottom: 1rpx solid var(--md-divider);
+}
+.username { font-size: 36rpx; font-weight: 500; color: #000000; margin-left: 26rpx; letter-spacing: -0.5rpx; }
+
+.status-box {
+  display: flex;
+  align-items: center;
+  margin: 32rpx;
+  border: none;
+  border-radius: var(--md-radius);
+  padding: 22rpx 26rpx;
+  background: var(--md-surface);
+  box-shadow: var(--md-elev-1);
+}
+.status-icon { font-size: 32rpx; margin-right: 16rpx; flex-shrink: 0; color: #000000; }
+.status-text { font-size: 28rpx; color: #000000; word-break: break-all; }
+
+/* ===== 按钮（Material 描边按钮） ===== */
+.btn-outline {
+  margin: 0 32rpx 24rpx;
+  background: transparent;
+  color: #000000;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: 2rpx solid var(--md-primary);
+  border-radius: var(--md-radius);
+  line-height: 2.4;
+  padding: 0 30rpx;
+}
+.btn-outline::after { border: none; }
+.btn-outline:active { background: rgba(25, 118, 210, 0.08); }
+.btn-outline.wide { display: block; }
+
+/* ===== 区块标题行 ===== */
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36rpx 32rpx 24rpx;
+  background: var(--md-bg);
+}
+.section-title {
+  font-size: 24rpx;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+  color: #000000;
+}
+.link { color: #000000; font-size: 26rpx; text-decoration: underline; text-underline-offset: 4rpx; }
+.link-gray { color: #000000; font-size: 24rpx; }
+
+/* ===== 脚注 ===== */
+.footnote {
+  font-size: 24rpx;
+  color: #000000;
+  padding: 36rpx 32rpx;
+  line-height: 1.6;
+}

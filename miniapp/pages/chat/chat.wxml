@@ -1,0 +1,7 @@
+<view class="chat-page">
+  <mp-html class="chat-scroll" content="{{html}}" bind:linktap="onHtmlTap" copyLink="{{false}}" container-style="padding-bottom: calc(130rpx + env(safe-area-inset-bottom));"></mp-html>
+  <view class="input-bar">
+    <input class="msg-input" placeholder="发送私信…" placeholder-class="input-placeholder" value="{{inputValue}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend" />
+    <view class="send-btn" bindtap="onSend">发送</view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="card">
+    <textarea class="input" placeholder="分享你的使用体验、选购心得…" placeholder-class="ph"
+      value="{{content}}" bindinput="onInput" maxlength="2000" auto-height />
+    <view class="imgs">
+      <view class="img-wrap" wx:for="{{imageUrls}}" wx:key="*this">
+        <image class="img" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="onPreview" />
+        <view class="del" data-index="{{index}}" catchtap="onRemoveImage">×</view>
+      </view>
+      <view class="add" wx:if="{{images.length < 9}}" bindtap="onChooseImage">＋</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label">标题（选填）</view>
+    <input class="line-input" placeholder="一句话概括，最多 60 字" value="{{title}}" bindinput="onTitle" maxlength="60" />
+  </view>
+
+  <view class="card">
+    <view class="label">话题（最多 5 个）</view>
+    <view class="topics">
+      <view class="chip {{item.selected ? 'chip-on' : ''}}" wx:for="{{topicOptions}}"
+        wx:key="name" data-name="{{item.name}}" bindtap="onToggleTopic">#{{item.name}}</view>
+    </view>
+    <view class="row">
+      <input class="line-input" placeholder="自定义话题" value="{{customTopic}}" bindinput="onCustomTopic" maxlength="20" />
+      <view class="mini-btn" bindtap="onAddTopic">添加</view>
+    </view>
+    <view class="topics" wx:if="{{topics.length > 0}}">
+      <view class="chip chip-on" wx:for="{{topics}}" wx:key="*this" data-name="{{item}}" bindtap="onRemoveTopic">#{{item}} ×</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="label" bindtap="onPickProduct">关联商品<text class="pick">{{productName || '不关联'}} ›</text></view>
+    <view class="rate" wx:if="{{pid}}">
+      <text class="rate-label">评分</text>
+      <text class="star {{rating >= item ? 'star-on' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this"
+        data-v="{{item}}" bindtap="onRate">★</text>
+    </view>
+  </view>
+
+  <view class="submit {{content ? '' : 'submit-disabled'}}" bindtap="onSubmit">{{submitting ? '发布中…' : '发布晒单'}}</view>
+</view>

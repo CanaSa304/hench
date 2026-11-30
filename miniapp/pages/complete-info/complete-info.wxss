@@ -1,0 +1,102 @@
+.page {
+  min-height: 100vh;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  padding: 60rpx 48rpx calc(40rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.header { margin-bottom: 48rpx; }
+.logo {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 28rpx;
+  background: #f8f5ec;
+  color: #000000;
+  font-size: 56rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
+}
+.title { font-size: 44rpx; font-weight: 600; color: #000000; }
+.subtitle { margin-top: 12rpx; font-size: 26rpx; color: #000000; }
+
+.card {
+  background: #fff;
+  border-radius: 28rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.field-label {
+  align-self: flex-start;
+  font-size: 28rpx;
+  color: #000000;
+  margin-bottom: 20rpx;
+}
+
+.avatar-btn {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0 0 16rpx;
+  background: #F3EDF7;
+  border: 2rpx dashed #CAC4D0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: normal;
+}
+.avatar-btn::after { border: none; }
+.avatar-img { width: 180rpx; height: 180rpx; border-radius: 50%; }
+.avatar-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #000000;
+}
+.plus { font-size: 56rpx; line-height: 1; }
+.ph-text { font-size: 22rpx; margin-top: 8rpx; }
+.field-tip { font-size: 22rpx; color: #000000; margin-bottom: 32rpx; }
+
+.nickname-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 88rpx;
+  background: #F3EDF7;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #000000;
+  text-align: center;
+}
+.ph { color: #000000; }
+
+.submit-btn {
+  margin-top: 48rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  background: #f8f5ec;
+  color: #000000;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.submit-btn::after { border: none; }
+
+.skip {
+  margin-top: 28rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #000000;
+}

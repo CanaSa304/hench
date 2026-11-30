@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="banner">💰 分销裂变 · 分享赚佣金</view>
+
+  <!-- 未成为分销商 -->
+  <view wx:if="{{!me.is_distributor}}" class="card center">
+    <view class="empty-emoji">💰</view>
+    <view class="empty-text">你还没有成为分销商</view>
+    <view class="btn btn-primary md-tap" hover-class="btn-hover" bindtap="onRegister">立即成为分销商</view>
+    <view class="hint">默认佣金比例 10%，可填上级推广码</view>
+  </view>
+
+  <!-- 已是分销商 -->
+  <block wx:else>
+    <view class="card">
+      <view class="code-row">
+        <view>
+          <view class="code-label">我的推广码</view>
+          <view class="code">{{me.my_code}}</view>
+        </view>
+        <view class="btn btn-sm md-tap" hover-class="btn-hover" bindtap="onCopy">复制</view>
+      </view>
+      <view class="stat-row">
+        <view class="stat"><view class="stat-num">{{me.settled_commission}}</view><view class="stat-label">已结算佣金</view></view>
+        <view class="stat"><view class="stat-num">{{me.pending_commission}}</view><view class="stat-label">待结算</view></view>
+        <view class="stat"><view class="stat-num">{{me.invited_count}}</view><view class="stat-label">邀请人数</view></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">生成推广链接</view>
+      <view class="form-row">
+        <input class="input" placeholder="商品编号 pid，如 DEMO-GB" value="{{pid}}" bindinput="onPid" />
+        <view class="btn btn-sm btn-primary md-tap" hover-class="btn-hover" bindtap="onCreateLink">生成</view>
+      </view>
+      <view wx:if="{{links.length}}" class="links">
+        <view wx:for="{{links}}" wx:key="id" class="link">
+          <text class="link-pid">商品 {{item.pid}}</text>
+          <text class="link-code">码 {{item.code}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">我的分销订单</view>
+      <view wx:if="{{orders.length}}">
+        <view wx:for="{{orders}}" wx:key="id" class="order">
+          <view class="order-main">
+            <text class="order-no">{{item.order_no}}</text>
+            <text class="order-comm">佣金 ¥{{item.commission}}</text>
+          </view>
+          <view class="order-status status-{{item.status}}">{{statusText[item.status]}}</view>
+        </view>
+      </view>
+      <view wx:else class="empty-text small">暂无分销订单</view>
+    </view>
+  </block>
+</view>

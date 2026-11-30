@@ -1,0 +1,35 @@
+<!-- 整页改为 HTML 字符串，由小程序内置 rich-text 组件渲染 -->
+<mp-html content="{{html}}" container-style="overflow:visible;" bind:linktap="onHtmlTap" copyLink="{{false}}"></mp-html>
+
+<!-- 首次登录：全屏白色弹窗，引导用户手动授权微信昵称 / 头像 -->
+<!-- 原生组件无法放进 rich-text，故用独立浮层实现；chooseAvatar + type=nickname 为微信官方合规路径 -->
+<view class="auth-mask" wx:if="{{showAuthPopup}}">
+  <view class="auth-body">
+    <view class="auth-logo">H</view>
+    <view class="auth-title">完善头像与昵称</view>
+    <view class="auth-desc">首次登录，授权微信头像和昵称后，好友更容易认出你</view>
+
+    <button class="auth-avatar" open-type="chooseAvatar" bind:chooseavatar="onAuthChooseAvatar">
+      <image wx:if="{{authAvatarUrl}}" class="auth-avatar-img" src="{{authAvatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="auth-avatar-empty">
+        <view class="auth-plus">+</view>
+        <view class="auth-avatar-text">微信头像</view>
+      </view>
+    </button>
+    <view class="auth-hint">点击圆形按钮，选择微信头像</view>
+
+    <input
+      class="auth-nickname"
+      type="nickname"
+      value="{{authNickname}}"
+      placeholder="点击填写微信昵称"
+      placeholder-class="auth-ph"
+      maxlength="20"
+      bindinput="onAuthNicknameInput"
+      bindblur="onAuthNicknameInput"
+    />
+
+    <button class="auth-submit" bindtap="onAuthSubmit" loading="{{authSubmitting}}" disabled="{{authSubmitting}}">保存并进入</button>
+    <view class="auth-skip" bindtap="onAuthSkip">暂不设置，先逛逛</view>
+  </view>
+</view>

@@ -1,0 +1,2 @@
+<!-- 整页改为 HTML 字符串，由小程序内置 rich-text 组件渲染 -->
+<mp-html content="{{html}}" container-style="overflow:visible;" bind:linktap="onHtmlTap" copyLink="{{false}}"></mp-html>

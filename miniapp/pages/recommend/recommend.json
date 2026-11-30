@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "产品",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f8f5ec"
+}

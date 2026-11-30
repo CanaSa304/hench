@@ -1,0 +1,18 @@
+/* UGC 商品社区首页 · Material Design
+   注：运行期样式以 community.js 内 PAGE_WXSS 常量为准（rich-text 不支持外部 class），
+   此文件保留用于对照维护。 */
+.page { min-height: 100vh; box-sizing: border-box; background: var(--md-bg); }
+.topbar { background: var(--md-primary); padding: 20rpx 32rpx 24rpx; box-shadow: var(--md-elev-4); }
+.topbar-title { font-size: 34rpx; font-weight: 600; color: #000000; }
+.topbar-sub { display: block; font-size: 22rpx; color: #000000; margin-top: 6rpx; }
+.tabs { background: var(--md-surface); white-space: nowrap; overflow-x: auto; border-bottom: 1rpx solid var(--md-divider); }
+.tab { font-size: 26rpx; color: #000000; padding: 12rpx 24rpx; border-radius: var(--md-radius-pill); }
+.tab-active { color: #000000; background: var(--md-primary); font-weight: 600; }
+.card { background: var(--md-surface); border-radius: var(--md-radius-lg); padding: 28rpx; margin-bottom: 20rpx; box-shadow: var(--md-elev-1); }
+.title { font-size: 30rpx; font-weight: 600; color: #000000; line-height: 1.4; }
+.content { font-size: 26rpx; color: #000000; line-height: 1.65; }
+.chip { font-size: 22rpx; color: #000000; background: rgba(248,245,236,0.12); border-radius: var(--md-radius-pill); padding: 6rpx 18rpx; }
+.foot { display: flex; align-items: center; margin-top: 20rpx; padding-top: 20rpx; border-top: 1rpx solid var(--md-divider); }
+.ft-item { font-size: 24rpx; color: #000000; margin-right: 40rpx; }
+.ft-on { color: #E91E63; font-weight: 600; }
+.fab { position: fixed; right: 32rpx; bottom: 60rpx; width: 108rpx; height: 108rpx; border-radius: 50%; background: var(--md-primary); color: #000000; font-size: 56rpx; line-height: 108rpx; text-align: center; box-shadow: var(--md-elev-4); }

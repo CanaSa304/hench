@@ -1,0 +1,48 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  padding: 16px;
+}
+.field {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 16rpx 16rpx;
+  margin-bottom: 12rpx;
+  box-shadow: 0 1rpx 2rpx rgba(0,0,0,0.08), 0 1rpx 3rpx rgba(0,0,0,0.10);
+  display: flex;
+  flex-direction: column;
+}
+.field.row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.label {
+  font-size: 12rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 6rpx;
+}
+.input {
+  font-size: 30rpx;
+  color: #000000;
+  padding: 6rpx 0;
+}
+.status {
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8c8c8c;
+}
+.status.saving {
+  color: #8c8c8c;
+}
+.status.done {
+  color: #34a853;
+}
+.status.hint {
+  color: #8c8c8c;
+}

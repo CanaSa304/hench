@@ -1,0 +1,189 @@
+/* 公司新闻页 · Material Design */
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: transparent;
+  /* 纯白底色由 app.wxss 统一控制；仅保留安全区，内容全幅延伸到悬浮玻璃栏之下 */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== 顶部搜索栏（Material App Bar + 白色搜索框） ===== */
+.topbar {
+  background: #f8f5ec;
+  padding: 16rpx 0;
+  box-shadow: var(--md-elev-4);
+}
+.searchbox {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  background: #ffffff;
+  border-radius: var(--md-radius-pill);
+  padding: 0 28rpx;
+  margin: 0 32rpx;
+  box-shadow: var(--md-elev-1);
+}
+.search-icon { font-size: 30rpx; margin-right: 14rpx; color: #000000; }
+.search-ph { font-size: 26rpx; color: #000000; }
+
+/* ===== 头条轮播 ===== */
+.hero { background: var(--md-surface); }
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 40rpx 44rpx 44rpx;
+  box-sizing: border-box;
+  background: var(--md-surface);
+  border-radius: var(--md-radius-lg);
+  overflow: hidden;
+  margin: 0 32rpx;
+  box-shadow: var(--md-elev-1);
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22rpx;
+}
+.hero-emoji { font-size: 90rpx; }
+.hero-cat {
+  font-size: 22rpx;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+  color: #000000;
+  background: rgba(25, 118, 210, 0.12);
+  padding: 8rpx 18rpx;
+  border-radius: var(--md-radius-pill);
+}
+.hero-title {
+  font-size: 42rpx;
+  font-weight: 500;
+  color: #000000;
+  line-height: 1.2;
+  letter-spacing: -0.5rpx;
+  margin-bottom: 16rpx;
+}
+.hero-desc {
+  font-size: 26rpx;
+  color: #000000;
+  line-height: 1.6;
+  margin-bottom: auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.hero-meta {
+  font-size: 22rpx;
+  color: #000000;
+  margin-top: 22rpx;
+  letter-spacing: 0.5rpx;
+}
+
+.hero-dots {
+  display: flex;
+  justify-content: center;
+  padding: 22rpx 0 16rpx;
+  background: var(--md-surface);
+}
+.dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: var(--md-radius-pill);
+  background: var(--md-divider);
+  margin: 0 10rpx;
+  transition: all 0.3s;
+}
+.dot-active { background: var(--md-primary); width: 36rpx; }
+
+/* ===== 分类标签（Material Tabs：下划线指示） ===== */
+.tabs {
+  background: var(--md-surface);
+  white-space: nowrap;
+  border-bottom: 1rpx solid var(--md-divider);
+}
+.tabs-inner { display: inline-flex; padding: 8rpx 28rpx; }
+.tab {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #000000;
+  padding: 16rpx 24rpx;
+  margin: 0 4rpx;
+  border: none;
+  border-bottom: 4rpx solid transparent;
+  background: transparent;
+}
+.tab-active {
+  color: #000000;
+  border-bottom-color: var(--md-primary);
+  font-weight: 600;
+}
+
+/* ===== 新闻列表 ===== */
+.news-list {
+  background: var(--md-surface);
+  padding: 24rpx 0;
+}
+.news {
+  display: flex;
+  background: #f8f5ec;
+  margin: 0 32rpx 24rpx;
+  padding: 32rpx;
+  border-radius: var(--md-radius-lg);
+  box-shadow: var(--md-elev-1);
+}
+.news-thumb {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: var(--md-radius);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.06);
+}
+.news-emoji { font-size: 80rpx; }
+.news-body {
+  flex: 1;
+  margin-left: 28rpx;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.news-cat {
+  font-size: 22rpx;
+  color: #000000;
+  font-weight: 500;
+  letter-spacing: 0.5rpx;
+  margin-bottom: 12rpx;
+}
+.news-title {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #000000;
+  line-height: 1.35;
+  margin-bottom: 12rpx;
+}
+.news-desc {
+  font-size: 24rpx;
+  color: #000000;
+  line-height: 1.55;
+  margin-bottom: 16rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.news-meta {
+  font-size: 22rpx;
+  color: #000000;
+  margin-top: auto;
+}
+
+.empty {
+  text-align: center;
+  color: #000000;
+  font-size: 26rpx;
+  padding: 80rpx 0;
+}

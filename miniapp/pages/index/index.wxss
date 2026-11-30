@@ -1,0 +1,227 @@
+/* 首页 · 企业官网式版式
+   结构：主视觉 → 五图应用场景 → 公司简介 → 三图研发生产 → 深色页脚
+   图片位统一用 .placeholder 占位，填入 src 后由 <image> 接管 */
+
+page {
+  background-color: #15110e !important;
+}
+.home {
+  min-height: 100vh;
+  background-color: #15110e !important;
+  color: #ffffff;
+}
+.home-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ===== 通用图片占位 ===== */
+.placeholder {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef1f4 0%, #dfe4e9 55%, #d3d9df 100%);
+}
+.placeholder-label {
+  font-size: 18rpx;
+  letter-spacing: 2rpx;
+  color: #ffffff;
+}
+
+/* ===== 主视觉 ===== */
+.hero {
+  position: relative;
+  height: 430rpx;
+  overflow: hidden;
+}
+.hero-media {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-media.placeholder {
+  background: linear-gradient(155deg, #9fb2c3 0%, #b7c4cf 42%, #ccd2d7 100%);
+}
+.hero-media.placeholder .placeholder-label {
+  color: #ffffff;
+}
+.hero-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(29, 45, 62, 0.22) 0%, rgba(29, 45, 62, 0.02) 48%, rgba(29, 45, 62, 0.24) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  font-size: 20rpx;
+  letter-spacing: 7rpx;
+  color: #ffffff;
+  text-shadow: 0 1rpx 6rpx rgba(0, 0, 0, 0.18);
+}
+.hero-sep {
+  margin: 0 14rpx;
+}
+.hero-title {
+  margin-top: 26rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -0.5rpx;
+  white-space: nowrap;
+  color: #ffffff;
+  text-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+.hero-rule {
+  width: 56rpx;
+  height: 3rpx;
+  margin-top: 36rpx;
+  background: #d9bd84;
+}
+
+/* ===== 横排图组 ===== */
+.strip {
+  display: flex;
+  background: #ffffff;
+}
+/* 高度贴近设计稿的横向图带，真实照片用 aspectFill 时只裁掉少量左右边缘 */
+.strip-scene {
+  height: 100rpx;
+}
+.strip-factory {
+  position: relative;
+  height: 155rpx;
+}
+.strip-cell {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.strip-gap {
+  margin-left: 6rpx;
+}
+.strip-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.strip-diamond {
+  position: absolute;
+  z-index: 2;
+  top: 6rpx;
+  left: 78%;
+  width: 10rpx;
+  height: 10rpx;
+  background: #1f1f1f;
+  transform: rotate(45deg);
+}
+
+/* ===== 公司简介 ===== */
+.intro {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 66rpx 52rpx 72rpx;
+  background: #f8f5ec;
+  border-top: 1rpx solid #ece2c9;
+  border-bottom: 1rpx solid #ece2c9;
+  color: #000000;
+}
+.intro-rail {
+  position: absolute;
+  left: 26rpx;
+  top: 52rpx;
+  bottom: 52rpx;
+  width: 1rpx;
+  background: #e9dfc6;
+}
+.intro-watermark {
+  position: absolute;
+  right: -30rpx;
+  bottom: -70rpx;
+  font-size: 150rpx;
+  font-weight: 800;
+  letter-spacing: 6rpx;
+  white-space: nowrap;
+  color: #ffffff;
+}
+.intro-text {
+  position: relative;
+  z-index: 1;
+  font-size: 30rpx;
+  line-height: 2;
+  letter-spacing: 1rpx;
+  text-align: left;
+  text-indent: 2em;
+  color: #000000 !important;
+}
+
+/* ===== 分隔条 ===== */
+.divider {
+  height: 26rpx;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.diamond {
+  width: 12rpx;
+  height: 12rpx;
+  background: #d9bd84;
+  transform: rotate(45deg);
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  box-sizing: border-box;
+  padding: 46rpx 24rpx 44rpx;
+  text-align: center;
+  background: #15110e;
+}
+.footer-title {
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+  color: #ffffff;
+}
+.footer-en {
+  margin-top: 10rpx;
+  font-size: 14rpx;
+  letter-spacing: 3rpx;
+  color: #ffffff;
+}
+.footer-rule {
+  width: 80rpx;
+  height: 1rpx;
+  margin: 24rpx auto 20rpx;
+  background: #4a4a4a;
+}
+.footer-line {
+  font-size: 17rpx;
+  line-height: 1.9;
+  letter-spacing: 0.5rpx;
+  color: #ffffff;
+}
+.tabbar-space {
+  background: #15110e;
+}

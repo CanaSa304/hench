@@ -1,0 +1,1 @@
+/* 样式内联在 favorite.js 的 PAGE_WXSS 中（rich-text 不识别外部 class） */
