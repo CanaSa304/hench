@@ -122,6 +122,12 @@ def uuid_shortcut():
     return _proxy(target)
 
 
+@app.route("/__tcb_probe__", methods=["GET", "HEAD"])
+def tcb_probe():
+    """微信云托管健康检查探针。"""
+    return "ok", 200
+
+
 @app.route("/", defaults={"p": ""}, methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH", "HEAD"])
 @app.route("/<path:p>", methods=["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH", "HEAD"])
 def route(p: str) -> Response:
